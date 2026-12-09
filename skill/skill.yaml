@@ -1,0 +1,10 @@
+name: general_bug_bounty_research
+title: General Bug Bounty Research Orchestrator
+description: >
+  General-purpose bug bounty methodology from fundamentals to specialist research.
+  Routes authorized work across web, API, source code, cloud, mobile, AI/LLM,
+  infrastructure, business logic, validation, severity, and professional reporting.
+  Reuses existing security skills instead of duplicating them. Enforces scope,
+  evidence, safety, and human approval gates.
+category: security
+include_in_prompt: true
