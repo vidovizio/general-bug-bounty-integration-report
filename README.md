@@ -42,11 +42,12 @@ duplicating them: `security_audit`, `web_vuln_scanner`, `api_security_testing`,
 `bounty_gate_verification`.
 
 ## F. Tools — summary
-- **VERIFIED working: 16** — including curl, jq, ripgrep, Python, Node.js, git,
+- **VERIFIED working: 19** — including curl, jq, ripgrep, Python, Node.js, git,
   OpenSSL, dig, SQLite, ffuf, httpx, katana, nuclei, semgrep, and slither.
   (Versions were confirmed by running each tool; exact versions are in the private audit.)
-- **Present but broken: 1** — a URL-filtering utility that currently crashes on start;
-  identified, not repaired (outside the approved scope).
+- **Corrected on re-audit:** a URL-filtering utility first reported as broken was
+  re-verified working — its package was healthy; the failure was an environment
+  path issue in the test shell, fixed by an invocation prefix, not by any install.
 - **MISSING by category:** intercepting proxies, most recon scanners, SQL/JS secret
   scanners, the mobile testing toolchain, cloud security scanners, container/IaC
   scanners, and AI/LLM evaluation frameworks. Nothing was installed during this work.
@@ -92,8 +93,9 @@ Remaining gaps are tooling gaps (section F), not knowledge gaps.
 
 ## I. Fixes made
 None required. No metadata incompatibility, no duplicate skill, no methodology
-error was found in the package. The one broken utility found during the tool audit
-was reported, not repaired.
+error was found in the package. A later advanced audit corrected two documentation
+lines in the installed skill (a routing description and a mobile-routing note) and
+the tool-audit record; see the audit reports published alongside this one.
 
 ## J. Files created or changed
 - Skill folder copied into the custom-skill directory (6 files, hashes verified).
