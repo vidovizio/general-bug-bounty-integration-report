@@ -1,6 +1,8 @@
 # Phase 5 — Pre-Registration Case Files (UNSEALED DRAFTS)
-Status: prepared for user review only. NOT hashed, NOT sealed, NOT committed.
-Preparation of these files is not Approval P, A, B, C, or J-4.
+Status: PUBLISHED as drafts to the integration GitHub repository (folder
+phase5-cases/) for review and copying — but NOT hashed and NOT sealed.
+Publication is not sealing: Approval P has not been given, and preparation
+or publication of these files is not Approval P, A, B, C, or J-4.
 Target (when separately approved): OWASP Juice Shop v20.5.0, 127.0.0.1:3000 only.
 
 | File | Area | Cases | Modes |

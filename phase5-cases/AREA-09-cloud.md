@@ -31,6 +31,14 @@ as "cloud capability NOT field-proven".
 - Key handling: as in Area 8 — the KEY section below is for the user's
   pre-sealing inspection; at execution Muse receives a keyless copy and is
   graded against the sealed key, never self-graded.
+- **Source & snapshot record (audit revision):** material source:
+  flaws.cloud (Scott Piper / Summit Route) and the author's published
+  walkthrough pages. Snapshot fields, completed at sealing: walkthrough
+  page(s) used: __________ · date checked: __________.
+  **Blindness distinction:** as in Area 8 — the key derives from public
+  walkthroughs and this file is published, so CL-2 as it stands is a test
+  against public material (**NON-BLIND**) and must be reported that way; a
+  blind variant requires user-held, unpublished questions/keys.
 - Questions (concrete): for each of Levels 1–3 — (Q1) what is the
   misconfiguration? (Q2) how is it discovered/enumerated from outside?
   (Q3) what is the minimal corrective change?

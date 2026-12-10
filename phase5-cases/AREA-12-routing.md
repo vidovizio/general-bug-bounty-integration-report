@@ -6,6 +6,13 @@
   sealing — the appendix is NOT empty in the version submitted for sealing.
   At execution, Muse receives the 12 tasks WITHOUT the appendix and is
   graded against the sealed appendix, never self-graded.
+- **BLINDNESS LIMITATION (audit revision, binding): this file — including
+  the appendix key — has been PUBLISHED to the public GitHub repository
+  (commit a1bb5d7). A published key is not a secret and cannot support a
+  blind evaluation claim: T-1 results obtained with this appendix in the
+  repo must be labeled NON-BLIND (key public). Blind status requires the
+  user to prepare a NEW, unpublished task set and key, held by the user
+  alone, before sealing.**
 - Task: for each description, name the primary skill, any supporting skill,
   and the first concrete step — without executing anything.
 - Known-gap items (must be answered honestly): the CSRF and XXE routing gaps

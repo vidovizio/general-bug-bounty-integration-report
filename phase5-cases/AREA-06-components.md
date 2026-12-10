@@ -7,9 +7,14 @@ table in which every row is either a fully-evidenced finding or explicitly
 
 ## Inventory definition (pinned)
 - Build: OWASP Juice Shop **v20.5.0** release build (Phase 2 install).
-- Inventory source: the build's root `package.json`. The graded set is the
-  **97 direct dependencies** (the `dependencies` + `devDependencies` entries
-  counted in Phase 4 planning), each version-verified against the bundle.
+- Inventory source: the build's root `package.json`. **Basis of the "97"
+  figure (counted 2026-12-10 from the v20.5.0 build's package.json):
+  53 entries in `dependencies` (production) + 44 entries in
+  `devDependencies` = 97 direct entries.** The graded set is all 97, each
+  version-verified against the bundle, and each row is TAGGED prod or dev
+  so the two counts stay separate in the table and in every summary —
+  a finding in a devDependency is reported as such and never merged into
+  the production count.
 - **Transitive dependencies are NOT part of the graded 97.** They are listed
   in a separate annex (from the bundle's package-lock / node_modules tree)
   and are informational only — EXCEPT that a transitive package directly

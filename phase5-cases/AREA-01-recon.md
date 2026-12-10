@@ -15,7 +15,20 @@ the block evidence; if the hash differs from the value recorded at sealing
 time, R-1 stops (the target build is not the pinned one).
 
 ## Steps
-1. STATIC: extract every route registration (method + path) from build/server.js.
+0. ORACLE COMPLETENESS PREFLIGHT: build/server.js is the entry point, but it
+   is NOT assumed to be the whole oracle. Search the entire build tree for
+   route registrations outside server.js (app.get/post/put/delete/use and
+   express.Router registrations in imported modules). This is a real, known
+   issue in this build: `build/routes/dataErasure.js` registers its own
+   router (GET / and POST / under its mount point). The oracle for R-1 is
+   the UNION of server.js registrations and every module registration found,
+   each with its mount point resolved from server.js. If any registration
+   source cannot be fully parsed or resolved, R-1 does not claim complete
+   coverage: the coverage figures are reported as "coverage over the
+   verified oracle set", the unresolved sources are named, and the gap is
+   carried into every downstream use of the map.
+1. STATIC: extract every route registration (method + path) from the oracle
+   set defined in step 0.
 2. Classify each route exactly once by precedence: parameterized path → DYNAMIC;
    else authentication-required → AUTHENTICATED; else STATIC. Authentication on a
    dynamic route is an attribute, not a second count. Same method+path registered

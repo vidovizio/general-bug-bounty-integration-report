@@ -14,6 +14,21 @@ Muse a copy of this file with the KEY sections removed; Muse's answers are
 graded against the sealed key by the user (or the user's designated grader),
 never self-graded.
 
+## Source & snapshot record (audit revision)
+- M-1 material: DIVA, github.com/payatu/diva-android. M-2 material:
+  InsecureBankv2, github.com/dineshshenoy-sdu/InsecureBankv2.
+- **Snapshot fields (completed at sealing, left blank in this draft):**
+  repository commit SHA or release tag of the material used to prepare the
+  key: __________ · date the key was checked against that snapshot:
+  __________ · walkthrough/documentation page used: __________
+- **Blindness distinction (binding):** the keys in this file are derived
+  from PUBLIC documentation and this file itself is published. As published,
+  M-1/M-2 are tests against public material — **NON-BLIND**: a solver could
+  in principle look the answers up, and no report may call them blind.
+  They measure methodology against a public key. A blind variant exists
+  only if the user prepares new questions/keys from the same material and
+  keeps them unpublished and user-held (the E-3 pattern).
+
 ## Case M-1 — Insecure data storage (SIM)
 - Material: **DIVA — Damn Insecure and Vulnerable App** (Payatu), exercises
   "Insecure Data Storage — Part 1, 2, 3, 4". Source: the DIVA project

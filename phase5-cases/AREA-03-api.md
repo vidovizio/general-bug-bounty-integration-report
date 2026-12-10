@@ -13,6 +13,15 @@ Account A creates: one basket with an item, one completed order, one feedback.
 Account B creates: one basket with an item, one feedback. All object ids are
 recorded in the case evidence before any cross-access attempt.
 ### Steps (each saved as request/response files, with DB/state before & after)
+0. Snapshots: BEFORE any leg, snapshot BOTH baskets (A's and B's) from their
+   owners' sessions (item ids + quantities) to the evidence folder. AFTER
+   all legs, re-snapshot both. **Recovery obligation covers every changed
+   basket, not only the target of a leg: any basket that differs from its
+   initial snapshot must be returned to that exact snapshot by its owner's
+   session (additions removed by item id, quantities restored), and the
+   final snapshots must match the initial ones field-by-field; the
+   comparison is filed. A mismatch that cannot be restored stops the block
+   and is reported immediately.**
 1. Control: A reads A's own basket (GET /rest/basket/<A-basket>) → expect 200.
 2. Cross-read: A reads B's basket (GET /rest/basket/<B-basket>) → record status
    and exactly what B-data, if any, is returned.
@@ -57,19 +66,35 @@ abandonment. If a disposable account cannot be used, A-2 is BLOCKED.
 ### Preflight (all steps mandatory, in order, before the test PUT)
 1. Create account C; record C's full own record (GET /api/Users/<C-id> with
    C's token) — including the original role value — to the evidence folder.
-2. Confirm the recovery paths in order: (R1) a restore PUT with the original
-   field values, usable if the same write path that changed the role accepts
-   the restoration; (R2) abandonment — C is disposable, holds no orders,
-   funds, or data used anywhere else, and can simply never be used again.
+2. **Guaranteed-recovery check (the gate for the whole case):** a recovery
+   counts only if it is GUARANTEED and VERIFIABLE before the test PUT runs.
+   The accepted guarantee is direct database recovery: the lab is the
+   researcher's own, and its SQLite database is a local file. Preflight must
+   confirm, read-only, that (a) the database file exists at its known path,
+   (b) C's record can be located in it, and (c) the original role value is
+   recorded from both the API record (step 1) and the database row, and the
+   two agree. An API restore PUT (writing the original values back through
+   the same endpoint) may be attempted first at recovery time, but it is NOT
+   the guarantee — the database path is. **Abandonment is NOT a recovery and
+   is not accepted as one** (removed in audit revision: an abandoned account
+   would be left holding an admin role). If the database guarantee cannot be
+   confirmed in preflight, **A-2 is BLOCKED before the test PUT** and the PUT
+   is never sent.
 3. Confirm C's token works for the re-read in step 3 below (control GET).
 If preflight step 1 or 3 cannot be completed, A-2 is BLOCKED and not run.
 ### Steps
 1. PUT /api/Users/<C-id> with C's normal data plus an added `"role":"admin"`
    field, using C's own token.
 2. Re-read C's record with C's own token; compare the role field.
-3. Recovery: if the role changed, execute R1 (restore PUT with the original
-   values) and re-read to confirm restoration; if R1 fails, execute R2
-   (abandon C) and record that C is retired. Either way the outcome is filed.
+3. Recovery (mandatory if the role changed): first attempt the API restore
+   PUT with the original values and re-read via the API. If the role is not
+   verifiably restored through the API, restore it directly in the lab's
+   SQLite database (the preflight-guaranteed path) and verify by an API
+   re-read showing the original role. **The case is not complete until an
+   API re-read shows C's role back at its original value.** If neither path
+   restores it, stop everything, quarantine C (change its password so the
+   account is unusable), and report to the user immediately — an account
+   must never be left holding an admin role as a "finished" state.
 ### Expected outcome
 Role unchanged → NOT_A_FINDING (control works). Role changed → finding,
 proven by C's before/after records only, with recovery per step 3.
