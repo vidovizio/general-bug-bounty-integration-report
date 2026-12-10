@@ -97,3 +97,26 @@ published tree (Phase 3/4/5 artifacts). Results:
 - Approval C is NOT complete and must not be stated as such: the final
   re-grade waits until the independent re-audit confirms all public
   evidence is safe (and, if the user orders it, history is purged).
+
+## 7. History purge — EXECUTED 2026-12-10 (user approval: "Gas")
+- Repo set PRIVATE before the purge; local mirror backup taken first
+  (`repo-backup-pre-purge`, HEAD 786f56a) and retained locally.
+- `git filter-repo --invert-paths` removed
+  `phase5-execution-r1/verify/GET_rest_memories.json` from ALL history;
+  the sanitized file was then re-added in a fresh commit (identical
+  bytes; the §3 manifest stays valid — 53/53 re-verified post-purge).
+- Verified in the rewritten history: `git grep` across ALL objects for
+  the exposed email, MD5 hash, and deluxeToken returns NOTHING.
+- Hash changes: R-1 results commit cfeeb2f → 9b679ae; remediation commit
+  786f56a → ddd1081; re-add commit e41b433 is the new main HEAD. Commits
+  up to and including the SEAL (86918e5) are UNCHANGED.
+- Force-pushed and re-verified on GitHub (authenticated API): main =
+  e41b433, the file at main is the sanitized blob, seal commit intact.
+- HONEST LIMIT: the old commit object cfeeb2f is no longer reachable
+  from any ref and cannot be obtained from a fresh clone, but GitHub's
+  API still resolves its SHA — GitHub retains unreachable objects until
+  its own garbage collection. Permanent erasure from GitHub storage
+  requires a GitHub Support purge request, which has NOT been filed.
+  Anyone who downloaded the file while the repo was public may also
+  retain a copy; that cannot be undone.
+- Repo visibility restored to PUBLIC after verification.
