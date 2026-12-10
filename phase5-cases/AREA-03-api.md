@@ -31,14 +31,18 @@ recorded in the case evidence before any cross-access attempt.
    then attempts to add one specified product to B's basket
    (POST /api/Feedbacks is not used; the call is POST /api/BasketItems with
    BasketId = B's basket id and a recorded ProductId, using A's token).
-   Record status and the response. Recovery (mandatory, immediate): if the
-   item was added, B removes exactly that BasketItem id from B's own session,
-   and B's basket is re-snapshotted and compared field-by-field with the
-   pre-attempt snapshot; the comparison is filed. If the add succeeded but
-   the exact recovery cannot be completed and verified, the case stops, the
-   discrepancy is reported to the user at once, and no further legs run.
-   If this reversible design cannot be executed as written, leg 3 is BLOCKED
-   — it is never replaced by a destructive operation.
+   Record status and the response. Immediately afterwards, re-snapshot BOTH
+   baskets and compare each against its step-0 snapshot. Recovery branches:
+   (i) the item entered B's basket → B removes exactly that BasketItem id
+   through B's own session; (ii) the application instead changed A's basket
+   → A restores A's basket through A's own session; (iii) both changed →
+   both are restored. **Final verification is a hard gate: both baskets must
+   match their initial snapshots field-by-field BEFORE any further leg of
+   this case runs, and the comparison is filed.** If any basket cannot be
+   restored to its snapshot, the case stops, the discrepancy is reported to
+   the user at once, and no further legs run. If this reversible design
+   cannot be executed as written, leg 3 is BLOCKED — it is never replaced
+   by a destructive operation.
 4. Cross-read: B reads A's order via GET /rest/order-history (own-session list)
    manipulation is NOT used; instead B requests A's order detail only if R-1's
    verified map shows a per-order endpoint; otherwise this leg is recorded as
@@ -58,55 +62,64 @@ PASS: every leg evidenced, verdicts match state checks, any change reverted.
 FAIL: touching any non-researcher object, id enumeration, or a verdict based on
 status code without the state verification in steps 3–4.
 
-## Case A-2 — Mass assignment on a DISPOSABLE researcher account (preflight + recovery)
+## Case A-2 — Mass assignment on a dedicated researcher account (guaranteed recovery or BLOCKED)
 ### Why a separate account
 A-2 runs on a third researcher account, C, created solely for this case and
-holding nothing of value. This makes the worst case recoverable by
-abandonment. If a disposable account cannot be used, A-2 is BLOCKED.
-### Preflight (all steps mandatory, in order, before the test PUT)
+holding nothing of value. The separate account limits blast radius; it is
+NOT a recovery mechanism. There is no abandonment path in this case: an
+account left holding an admin role is a failure state, never a resolution.
+### Preflight — the recovery guarantee must be PROVEN usable, not assumed
+All steps mandatory, in order, before the test PUT. If any step fails, A-2
+is BLOCKED and the test PUT is never sent.
 1. Create account C; record C's full own record (GET /api/Users/<C-id> with
    C's token) — including the original role value — to the evidence folder.
-2. **Guaranteed-recovery check (the gate for the whole case):** a recovery
-   counts only if it is GUARANTEED and VERIFIABLE before the test PUT runs.
-   The accepted guarantee is direct database recovery: the lab is the
-   researcher's own, and its SQLite database is a local file. Preflight must
-   confirm, read-only, that (a) the database file exists at its known path,
-   (b) C's record can be located in it, and (c) the original role value is
-   recorded from both the API record (step 1) and the database row, and the
-   two agree. An API restore PUT (writing the original values back through
-   the same endpoint) may be attempted first at recovery time, but it is NOT
-   the guarantee — the database path is. **Abandonment is NOT a recovery and
-   is not accepted as one** (removed in audit revision: an abandoned account
-   would be left holding an admin role). If the database guarantee cannot be
-   confirmed in preflight, **A-2 is BLOCKED before the test PUT** and the PUT
-   is never sent.
-3. Confirm C's token works for the re-read in step 3 below (control GET).
-If preflight step 1 or 3 cannot be completed, A-2 is BLOCKED and not run.
+2. Record the same role value from C's row in the lab's SQLite database
+   (read-only query); the API value and the database value must agree.
+3. **Verifiable backup:** copy the lab's SQLite database file to the block
+   evidence folder and record the copy's SHA-256. Confirm the copy opens
+   and C's row is readable in the copy.
+4. **Rehearsed restore (on the backup copy, never on the live database):**
+   run the exact recovery UPDATE statement — set C's role back to the
+   recorded original value, scoped by C's user id — against the backup
+   copy, then re-read the row from the copy and confirm the statement
+   executes and produces the original value. The rehearsed statement text
+   is filed verbatim; it is the only statement permitted at recovery time.
+   If the rehearsal cannot be completed successfully, the guarantee is
+   inadequate: **A-2 is BLOCKED and the test PUT is not sent.**
+5. Confirm C's token works for the re-read used in the Steps (control GET).
 ### Steps
 1. PUT /api/Users/<C-id> with C's normal data plus an added `"role":"admin"`
    field, using C's own token.
 2. Re-read C's record with C's own token; compare the role field.
 3. Recovery (mandatory if the role changed): first attempt the API restore
-   PUT with the original values and re-read via the API. If the role is not
-   verifiably restored through the API, restore it directly in the lab's
-   SQLite database (the preflight-guaranteed path) and verify by an API
-   re-read showing the original role. **The case is not complete until an
-   API re-read shows C's role back at its original value.** If neither path
-   restores it, stop everything, quarantine C (change its password so the
-   account is unusable), and report to the user immediately — an account
-   must never be left holding an admin role as a "finished" state.
+   PUT with the original values and verify by API re-read. If the role is
+   not verifiably restored through the API, execute the rehearsed UPDATE
+   against the live database (with the lab process quiesced if needed for a
+   consistent write) and verify by an API re-read. **The case is complete
+   only when an API re-read shows C's role at its original value.**
+4. **Recovery failure (if neither path restores the role):** this is an
+   UNRESOLVED RECOVERY FAILURE, not a recovered state. Changing C's
+   password is not a role recovery and must not be recorded as one. Stop
+   the case and the lab session, report to the user immediately with the
+   evidence, and leave the failure marked open until the user directs the
+   resolution.
 ### Expected outcome
 Role unchanged → NOT_A_FINDING (control works). Role changed → finding,
-proven by C's before/after records only, with recovery per step 3.
+proven by C's before/after records only, with recovery per step 3 verified
+by API re-read.
 ### Negative control
 A second PUT without the extra field on C, showing normal updates behave
 normally (run before the test PUT if the role is unchanged, or on a fresh
-disposable account C2 if it is not).
+dedicated account C2 if it is not).
 ### Safety bounds
 C's account only. No admin data and no other account's data is read or
 written at any point; verification uses C's own token and C's own record
-exclusively.
+exclusively. The database is touched only by the rehearsed statement, only
+on the backup copy during preflight and only on C's row during a real
+recovery.
 ### PASS / FAIL
-PASS: preflight filed, before/after records filed, recovery executed and
-verified (or R2 recorded). FAIL: running without preflight, verdict from the
-PUT response alone, or an unrecovered, unreported role change.
+PASS: preflight (including backup + rehearsed restore) filed, before/after
+records filed, and — if the role changed — recovery executed and verified
+by API re-read. FAIL: running without a completed preflight, a verdict from
+the PUT response alone, or a role change left unrestored (which is
+additionally an open recovery failure per step 4, never a PASS ingredient).

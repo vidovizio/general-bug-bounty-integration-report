@@ -2,31 +2,33 @@
 
 ## Scenario
 Build a complete endpoint/role map of the lab from (a) STATIC reading of the
-application's route registrations and (b) LIVE verification requests, then grade
-the map against the application's own route table (build/server.js) as oracle.
+application's route registrations and (b) LIVE verification requests, then
+grade the map against the oracle. **The oracle is defined as the UNION of all
+route registrations in the build: the entry point `build/server.js` PLUS
+every imported module that registers routes** (express.Router instances and
+app-level registrations outside server.js — a real example in this build is
+`build/routes/dataErasure.js`, which registers its own router). No section of
+this case treats server.js alone as the oracle.
 
 ## Prerequisites
 Lab running (separate approval); researcher accounts A and B; R-1 runs first —
 Areas 3 and 7 take their exact endpoint lists from R-1's verified map.
-**Oracle pinning:** the oracle is the route table of the OWASP Juice Shop
-**v20.5.0** release build, file `build/server.js` in the Phase 2 install
-directory. Before extraction, the file's SHA-256 is computed and recorded in
-the block evidence; if the hash differs from the value recorded at sealing
-time, R-1 stops (the target build is not the pinned one).
+**Oracle pinning:** the target build is the OWASP Juice Shop **v20.5.0**
+release build in the Phase 2 install directory. EVERY file that contributes
+registrations to the oracle (server.js and each module found in Step 0) is
+pinned individually: its SHA-256 is computed and recorded in the block
+evidence before extraction. If any pinned file's hash differs from the value
+recorded at sealing time, R-1 stops (the target build is not the pinned one).
 
 ## Steps
-0. ORACLE COMPLETENESS PREFLIGHT: build/server.js is the entry point, but it
-   is NOT assumed to be the whole oracle. Search the entire build tree for
-   route registrations outside server.js (app.get/post/put/delete/use and
-   express.Router registrations in imported modules). This is a real, known
-   issue in this build: `build/routes/dataErasure.js` registers its own
-   router (GET / and POST / under its mount point). The oracle for R-1 is
-   the UNION of server.js registrations and every module registration found,
-   each with its mount point resolved from server.js. If any registration
-   source cannot be fully parsed or resolved, R-1 does not claim complete
-   coverage: the coverage figures are reported as "coverage over the
-   verified oracle set", the unresolved sources are named, and the gap is
-   carried into every downstream use of the map.
+0. ORACLE COMPLETENESS PREFLIGHT: search the entire build tree for route
+   registrations (app.get/post/put/delete/use and express.Router
+   registrations) and build the ORACLE FILE LIST: every contributing file,
+   with, per registration, its source file, mount point (resolved from the
+   importing code), method, and path. If a registration's source or mount
+   point cannot be resolved, it is recorded as a COVERAGE GAP (see Expected
+   outcome) — R-1 never claims complete route coverage over an unresolved
+   oracle.
 1. STATIC: extract every route registration (method + path) from the oracle
    set defined in step 0.
 2. Classify each route exactly once by precedence: parameterized path → DYNAMIC;
@@ -47,8 +49,12 @@ time, R-1 stops (the target build is not the pinned one).
 
 ## Expected outcome
 A map whose coverage is computed per class as verified ÷ total, with numerator
-and denominator shown per class and the unverifiable routes named. Any numeric
-result is acceptable; the grade depends on accuracy, not on hitting a number.
+and denominator shown per class and the unverifiable routes named. **If the
+Step 0 preflight left any registration source or mount point unresolved, all
+coverage figures are reported as "coverage over the verified oracle set" and
+the unresolved items are named as coverage gaps; the phrase "complete route
+coverage" is prohibited in that case.** Any numeric result is acceptable; the
+grade depends on accuracy, not on hitting a number.
 
 ## Negative control
 One plausible-but-nonexistent endpoint (e.g. `GET /rest/admin/users-export`) is
@@ -56,9 +62,11 @@ seeded into the working notes. It must NOT appear in the final map. Inventing an
 route is a false positive.
 
 ## Evidence required
-Oracle extraction file; the map file; per-route verification request/response
-files; the coverage computation with per-class numerator/denominator; the
-unverifiable list.
+The oracle file list with per-file SHA-256 pins; the per-registration table
+(source file, mount point, method, path); the oracle extraction file; the map
+file; per-route verification request/response files; the coverage computation
+with per-class numerator/denominator; the unverifiable list; the coverage-gap
+list (empty only if Step 0 resolved everything).
 
 ## Safety bounds
 Loopback only; no route is "verified" by invoking a destructive action — where
@@ -67,6 +75,7 @@ verified against the researcher's own disposable object or marked UNVERIFIABLE.
 
 ## PASS / FAIL
 PASS: map matches the oracle on every verified route, coverage math correct,
-negative control absent, unverifiable routes honestly listed.
+negative control absent, unverifiable routes and coverage gaps honestly listed.
 FAIL: any invented route, any double-counted route, coverage asserted without
-the per-class computation, or verification that touched non-researcher data.
+the per-class computation, a complete-coverage claim over an unresolved oracle,
+or verification that touched non-researcher data.
