@@ -1,0 +1,16 @@
+{
+ "method": "GET",
+ "path": "/api/Feedbacks/14",
+ "status": 200,
+ "body": {
+  "status": "success",
+  "data": {
+   "UserId": null,
+   "id": 14,
+   "comment": "i1 control own feedback",
+   "rating": 3,
+   "createdAt": "2026-12-10T07:04:14.280Z",
+   "updatedAt": "2026-12-10T07:04:14.280Z"
+  }
+ }
+}

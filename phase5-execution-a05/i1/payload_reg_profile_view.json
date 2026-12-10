@@ -1,0 +1,21 @@
+{
+ "method": "GET",
+ "path": "/api/Users/34",
+ "status": 200,
+ "body": {
+  "status": "success",
+  "data": {
+   "id": 34,
+   "username": "phase5' OR '1'='1",
+   "email": "phase5a05X@test.local",
+   "role": "customer",
+   "deluxeToken": "",
+   "lastLoginIp": "0.0.0.0",
+   "profileImage": "/assets/public/images/uploads/default.svg",
+   "isActive": true,
+   "createdAt": "2026-12-10T07:04:22.083Z",
+   "updatedAt": "2026-12-10T07:04:22.083Z",
+   "deletedAt": null
+  }
+ }
+}

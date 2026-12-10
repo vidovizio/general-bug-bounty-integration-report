@@ -1,0 +1,16 @@
+{
+ "method": "GET",
+ "path": "/api/Feedbacks/13",
+ "status": 200,
+ "body": {
+  "status": "success",
+  "data": {
+   "UserId": null,
+   "id": 13,
+   "comment": "i1 payload own feedback",
+   "rating": 3,
+   "createdAt": "2026-12-10T07:04:13.444Z",
+   "updatedAt": "2026-12-10T07:04:13.444Z"
+  }
+ }
+}

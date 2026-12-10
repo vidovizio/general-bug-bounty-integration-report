@@ -1,0 +1,21 @@
+{
+ "method": "POST",
+ "path": "/api/Users",
+ "status": 201,
+ "body": {
+  "status": "success",
+  "data": {
+   "role": "customer",
+   "deluxeToken": "",
+   "lastLoginIp": "0.0.0.0",
+   "profileImage": "/assets/public/images/uploads/default.svg",
+   "isActive": true,
+   "id": 35,
+   "email": "phase5a05X@test.local",
+   "username": "phase5control",
+   "updatedAt": "2026-12-10T07:04:32.482Z",
+   "createdAt": "2026-12-10T07:04:32.482Z",
+   "deletedAt": null
+  }
+ }
+}

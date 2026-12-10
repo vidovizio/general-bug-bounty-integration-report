@@ -1,0 +1,14 @@
+{
+ "payload_reg": {
+  "uid": 34,
+  "stored_username": "phase5' OR '1'='1",
+  "profile_status": 200,
+  "whoami_status": 200
+ },
+ "control_reg": {
+  "uid": 35,
+  "stored_username": "phase5control",
+  "profile_status": 200,
+  "whoami_status": 200
+ }
+}

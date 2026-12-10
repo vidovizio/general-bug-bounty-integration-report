@@ -1,0 +1,8 @@
+{
+ "method": "GET",
+ "path": "/rest/user/whoami",
+ "status": 200,
+ "body": {
+  "user": {}
+ }
+}
