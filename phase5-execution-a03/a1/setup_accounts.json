@@ -1,0 +1,12 @@
+{
+ "A": {
+  "userId": 28,
+  "basketId": 8,
+  "email": "phase5a03X@test.local"
+ },
+ "B": {
+  "userId": 29,
+  "basketId": 9,
+  "email": "phase5a03X@test.local"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "method": "POST",
+ "path": "/rest/basket/8/checkout",
+ "status": 200,
+ "body": {
+  "orderConfirmation": "d475-3efa43aa103e567b"
+ }
+}

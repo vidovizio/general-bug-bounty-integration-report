@@ -1,0 +1,53 @@
+{
+ "method": "GET",
+ "path": "/rest/basket/9",
+ "status": 200,
+ "body": {
+  "status": "success",
+  "data": {
+   "id": 9,
+   "coupon": null,
+   "UserId": 29,
+   "createdAt": "2026-12-10T06:57:27.795Z",
+   "updatedAt": "2026-12-10T06:57:27.795Z",
+   "Products": [
+    {
+     "id": 3,
+     "name": "Eggfruit Juice (500ml)",
+     "description": "Now with even more exotic flavour.",
+     "price": 8.99,
+     "deluxePrice": 8.99,
+     "image": "eggfruit_juice.jpg",
+     "alternateImages": [
+      {
+       "file": "eggfruit_juice-1x.avif",
+       "format": "image/avif",
+       "density": "1x"
+      },
+      {
+       "file": "eggfruit_juice-2x.avif",
+       "format": "image/avif",
+       "density": "2x"
+      },
+      {
+       "file": "eggfruit_juice-3x.avif",
+       "format": "image/avif",
+       "density": "3x"
+      }
+     ],
+     "createdAt": "2026-12-10T05:16:18.032Z",
+     "updatedAt": "2026-12-10T05:16:18.032Z",
+     "deletedAt": null,
+     "BasketItem": {
+      "ProductId": 3,
+      "BasketId": 9,
+      "id": 11,
+      "quantity": 1,
+      "createdAt": "2026-12-10T06:57:28.859Z",
+      "updatedAt": "2026-12-10T06:57:28.859Z"
+     }
+    }
+   ]
+  }
+ }
+}

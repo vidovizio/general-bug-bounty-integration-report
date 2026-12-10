@@ -1,0 +1,33 @@
+{
+ "method": "GET",
+ "path": "/rest/track-order/d475-3efa43aa103e567b",
+ "status": 200,
+ "body": {
+  "status": "success",
+  "data": [
+   {
+    "promotionalAmount": "0",
+    "paymentId": null,
+    "addressId": null,
+    "orderId": "d475-3efa43aa103e567b",
+    "delivered": false,
+    "email": "ph*s*5*03*@t*st.l*c*l",
+    "totalPrice": 1.99,
+    "products": [
+     {
+      "quantity": 1,
+      "id": 1,
+      "name": "Apple Juice (1000ml)",
+      "price": 1.99,
+      "total": 1.99,
+      "bonus": 0
+     }
+    ],
+    "bonus": 0,
+    "deliveryPrice": 0,
+    "eta": "5",
+    "_id": "8bqnAYDcRTM6PuHL5"
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "A_basket": [
+  {
+   "BasketItemId": 10,
+   "ProductId": 2,
+   "quantity": 2
+  }
+ ],
+ "B_basket": [
+  {
+   "BasketItemId": 11,
+   "ProductId": 3,
+   "quantity": 1
+  }
+ ]
+}

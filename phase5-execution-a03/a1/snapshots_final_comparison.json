@@ -1,0 +1,18 @@
+{
+ "A_match": true,
+ "B_match": true,
+ "A_final": [
+  {
+   "BasketItemId": 10,
+   "ProductId": 2,
+   "quantity": 2
+  }
+ ],
+ "B_final": [
+  {
+   "BasketItemId": 11,
+   "ProductId": 3,
+   "quantity": 1
+  }
+ ]
+}

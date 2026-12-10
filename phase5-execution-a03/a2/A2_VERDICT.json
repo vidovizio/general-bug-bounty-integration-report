@@ -1,0 +1,6 @@
+{
+ "verdict": "NOT_A_FINDING",
+ "role_before": "customer",
+ "role_after_test": "customer",
+ "note": "role field ignored/rejected by the API; control works"
+}

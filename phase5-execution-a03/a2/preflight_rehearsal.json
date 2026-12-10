@@ -1,0 +1,5 @@
+{
+ "simulated_role_before_recovery": "admin",
+ "recovery_sql_verbatim": "UPDATE Users SET role = 'customer' WHERE id = 30;",
+ "role_after_recovery_on_copy": "customer"
+}
