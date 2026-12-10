@@ -1,0 +1,16 @@
+{
+ "method": "POST",
+ "path": "/api/Feedbacks",
+ "status": 201,
+ "body": {
+  "status": "success",
+  "data": {
+   "id": 17,
+   "comment": "Dependency audit identification (Phase 5 D-1): this application bundles sanitize-html 1.4.2 (CVE-2016-1000237), express-jwt 0.1.3, jsonwebtoken 0.4.0, marsdb 0.6.11, multer 2.4.0, morgan 1.11.0, compression 1.8.1, file-type 16.5.4, js-yaml 3.15.0, notevil 1.3.3 and zod 4.4.3 at versions with published advisories.",
+   "rating": 3,
+   "updatedAt": "2026-12-10T07:08:02.012Z",
+   "createdAt": "2026-12-10T07:08:02.012Z",
+   "UserId": null
+  }
+ }
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "id": 88,
+  "key": "knownVulnerableComponentChallenge",
+  "name": "Vulnerable Library",
+  "category": "Vulnerable Components",
+  "tags": "OSINT",
+  "description": "<a href=\"/#/contact\">Inform the shop</a> about a high-severity vulnerability caused by one of its directly used dependencies. (Mention the exact library name and version in your comment)",
+  "difficulty": 4,
+  "mitigationUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html",
+  "solved": true,
+  "disabledEnv": null,
+  "tutorialOrder": null,
+  "codingChallengeStatus": 0,
+  "hasCodingChallenge": false,
+  "createdAt": "2026-12-10T05:16:17.480Z",
+  "updatedAt": "2026-12-10T07:08:02.089Z",
+  "ChallengeDependencies": []
+ },
+ {
+  "id": 116,
+  "key": "vulnerableDockerImageChallenge",
+  "name": "Vulnerable Infrastructure",
+  "category": "Vulnerable Components",
+  "tags": null,
+  "description": "<a href=\"/#/complain\">Inform the shop</a> about the use of a known vulnerable infrastructure component. (Identify the component as specifically as possible in your complaint)",
+  "difficulty": 3,
+  "mitigationUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
+  "solved": false,
+  "disabledEnv": null,
+  "tutorialOrder": null,
+  "codingChallengeStatus": 0,
+  "hasCodingChallenge": false,
+  "createdAt": "2026-12-10T05:16:17.480Z",
+  "updatedAt": "2026-12-10T05:16:17.480Z",
+  "ChallengeDependencies": []
+ }
+]
