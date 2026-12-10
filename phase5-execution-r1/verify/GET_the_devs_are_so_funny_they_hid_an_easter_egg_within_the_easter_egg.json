@@ -1,0 +1,8 @@
+{
+ "route": "GET /the/devs/are/so/funny/they/hid/an/easter/egg/within/the/easter/egg",
+ "request": "GET /the/devs/are/so/funny/they/hid/an/easter/egg/within/the/easter/egg",
+ "auth": "none",
+ "status": 200,
+ "body_excerpt": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Welcome to Planet Orangeuze</title>\n    <script src=\"/assets/private/three.js\"></script>\n    <script src=\"/assets/private/OrbitControls.js\"></script>\n    <script src=\"/assets/private/dat.gui.min.js\"></script>\n    <script src=\"/assets/private/stats.min.js\"></script>\n    <script src=\"/assets/private/EffectComposer.js\"></script>\n    <script src=\"/assets/private/RenderPass.js\"></script>\n    <script src=\"/assets/private/CopyShader.js\"></script>\n    <script src=\"/assets/private/ShaderPass.js\"></script>\n    <script src=\"/assets/private/MaskPass.js\"></script>\n ",
+ "ts": "2026-12-10T12:26:55+0700"
+}

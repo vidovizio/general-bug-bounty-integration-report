@@ -1,0 +1,8 @@
+{
+ "route": "GET /rest/order-history",
+ "request": "GET /rest/order-history",
+ "auth": "Bearer [REDACTED]",
+ "status": 200,
+ "body_excerpt": "{\"status\":\"success\",\"data\":[]}",
+ "ts": "2026-12-10T12:26:55+0700"
+}

@@ -1,0 +1,8 @@
+{
+ "route": "GET /api/Hints",
+ "request": "GET /api/Hints",
+ "auth": "none",
+ "status": 200,
+ "body_excerpt": "{\"status\":\"success\",\"data\":[{\"ChallengeId\":1,\"id\":1,\"text\":\"You need to understand what happens \\\"behind the scenes\\\", so make sure to use your DevTools or a proxy to inspect network traffic.\",\"order\":1,\"unlocked\":false,\"createdAt\":\"2026-12-10T05:16:17.809Z\",\"updatedAt\":\"2026-12-10T05:16:17.809Z\"},{\"ChallengeId\":1,\"id\":2,\"text\":\"Look for an API endpoint that already returns some user information.\",\"order\":2,\"unlocked\":false,\"createdAt\":\"2026-12-10T05:16:17.809Z\",\"updatedAt\":\"2026-12-10T05:16:17.809Z\"},{\"ChallengeId\":1,\"id\":3,\"text\":\"An overly generic solution for data retrieval can backfire if",
+ "ts": "2026-12-10T12:26:56+0700"
+}

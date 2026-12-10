@@ -1,0 +1,8 @@
+{
+ "route": "GET /snippets/fixes/:key",
+ "request": "GET /snippets/fixes/x",
+ "auth": "none",
+ "status": 404,
+ "body_excerpt": "{\"error\":\"No fixes found for the snippet!\"}",
+ "ts": "2026-12-10T12:26:56+0700"
+}

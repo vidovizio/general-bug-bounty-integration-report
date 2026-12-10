@@ -1,0 +1,8 @@
+{
+ "route": "GET /.well-known/passkey-endpoints",
+ "request": "GET /.well-known/passkey-endpoints",
+ "auth": "none",
+ "status": 200,
+ "body_excerpt": "{\"enroll\":\"http://127.0.0.1:3000/#/privacy-security/passkeys\",\"manage\":\"http://127.0.0.1:3000/#/privacy-security/passkeys\"}",
+ "ts": "2026-12-10T12:26:54+0700"
+}

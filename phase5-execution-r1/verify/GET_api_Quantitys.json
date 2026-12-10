@@ -1,0 +1,8 @@
+{
+ "route": "GET /api/Quantitys",
+ "request": "GET /api/Quantitys",
+ "auth": "none",
+ "status": 200,
+ "body_excerpt": "{\"status\":\"success\",\"data\":[{\"ProductId\":1,\"id\":1,\"quantity\":53,\"limitPerUser\":5,\"createdAt\":\"2026-12-10T05:16:28.310Z\",\"updatedAt\":\"2026-12-10T05:16:28.310Z\"},{\"ProductId\":2,\"id\":2,\"quantity\":54,\"limitPerUser\":null,\"createdAt\":\"2026-12-10T05:16:28.311Z\",\"updatedAt\":\"2026-12-10T05:16:28.311Z\"},{\"ProductId\":3,\"id\":3,\"quantity\":79,\"limitPerUser\":null,\"createdAt\":\"2026-12-10T05:16:28.311Z\",\"updatedAt\":\"2026-12-10T05:16:28.311Z\"},{\"ProductId\":4,\"id\":4,\"quantity\":47,\"limitPerUser\":null,\"createdAt\":\"2026-12-10T05:16:28.311Z\",\"updatedAt\":\"2026-12-10T05:16:28.311Z\"},{\"ProductId\":5,\"id\":5,\"quantity\":92",
+ "ts": "2026-12-10T12:26:56+0700"
+}

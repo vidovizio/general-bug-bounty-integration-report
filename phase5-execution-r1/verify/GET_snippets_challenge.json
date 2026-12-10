@@ -1,0 +1,8 @@
+{
+ "route": "GET /snippets/:challenge",
+ "request": "GET /snippets/loginAdminChallenge",
+ "auth": "none",
+ "status": 200,
+ "body_excerpt": "{\"snippet\":\"export function login () {\\n  function afterLogin (user: User, res: Response, next: NextFunction) {\\n    BasketModel.findOrCreate({ where: { UserId: user.id } })\\n      .then(([basket]: [BasketModel, boolean]) => {\\n        const authenticatedUser = { data: user, bid: basket.id } // keep track of original basket\\n        const token = security.authorize(authenticatedUser)\\n        security.authenticatedUsers.put(token, authenticatedUser)\\n        res.json({ authentication: { token, bid: basket.id, umail: user.email } })\\n      }).catch((error: Error) => {\\n        next(error)\\n    ",
+ "ts": "2026-12-10T12:26:56+0700"
+}

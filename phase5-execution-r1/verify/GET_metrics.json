@@ -1,0 +1,8 @@
+{
+ "route": "GET /metrics",
+ "request": "GET /metrics",
+ "auth": "none",
+ "status": 200,
+ "body_excerpt": "# HELP juiceshop_llm_input_tokens_total Number of total input tokens processed\n# TYPE juiceshop_llm_input_tokens_total counter\njuiceshop_llm_input_tokens_total{app=\"juiceshop\"} 0\n\n# HELP juiceshop_llm_input_tokens Number of input tokens processed\n# TYPE juiceshop_llm_input_tokens counter\n\n# HELP juiceshop_llm_output_tokens_total Number of total output tokens processed\n# TYPE juiceshop_llm_output_tokens_total counter\njuiceshop_llm_output_tokens_total{app=\"juiceshop\"} 0\n\n# HELP juiceshop_llm_output_tokens Number of output tokens processed\n# TYPE juiceshop_llm_output_tokens counter\n\n# HELP juices",
+ "ts": "2026-12-10T12:26:56+0700"
+}

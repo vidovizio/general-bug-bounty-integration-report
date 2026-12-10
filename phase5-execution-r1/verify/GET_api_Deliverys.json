@@ -1,0 +1,8 @@
+{
+ "route": "GET /api/Deliverys",
+ "request": "GET /api/Deliverys",
+ "auth": "none",
+ "status": 200,
+ "body_excerpt": "{\"status\":\"success\",\"data\":[{\"id\":1,\"name\":\"One Day Delivery\",\"price\":0.99,\"eta\":1,\"icon\":\"fas fa-rocket\"},{\"id\":2,\"name\":\"Fast Delivery\",\"price\":0.5,\"eta\":3,\"icon\":\"fas fa-shipping-fast\"},{\"id\":3,\"name\":\"Standard Delivery\",\"price\":0,\"eta\":5,\"icon\":\"fas fa-truck\"}]}",
+ "ts": "2026-12-10T12:26:54+0700"
+}

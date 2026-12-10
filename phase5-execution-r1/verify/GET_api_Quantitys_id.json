@@ -1,0 +1,8 @@
+{
+ "route": "GET /api/Quantitys/:id",
+ "request": "GET /api/Quantitys/1",
+ "auth": "Bearer [REDACTED]",
+ "status": 403,
+ "body_excerpt": "{\"error\":\"Malicious activity detected\"}",
+ "ts": "2026-12-10T12:26:56+0700"
+}

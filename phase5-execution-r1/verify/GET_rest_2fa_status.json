@@ -1,0 +1,8 @@
+{
+ "route": "GET /rest/2fa/status",
+ "request": "GET /rest/2fa/status",
+ "auth": "Bearer [REDACTED]",
+ "status": 200,
+ "body_excerpt": "{\"setup\":false,\"secret\":\"[REDACTED-LAB-TOTP-SECRET]\",\"email\":\"phase5r1***@test.local\",\"setupToken\":\"[REDACTED-LAB-TOKEN]\"}",
+ "ts": "2026-12-10T12:26:54+0700"
+}

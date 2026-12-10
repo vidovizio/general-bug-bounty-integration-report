@@ -1,0 +1,8 @@
+{
+ "route": "GET /rest/repeat-notification",
+ "request": "GET /rest/repeat-notification",
+ "auth": "none",
+ "status": 200,
+ "body_excerpt": "OK",
+ "ts": "2026-12-10T12:26:54+0700"
+}

@@ -1,0 +1,8 @@
+{
+ "route": "GET /api/Cards",
+ "request": "GET /api/Cards",
+ "auth": "Bearer [REDACTED]",
+ "status": 200,
+ "body_excerpt": "{\"status\":\"success\",\"data\":[]}",
+ "ts": "2026-12-10T12:26:56+0700"
+}

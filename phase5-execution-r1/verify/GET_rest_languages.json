@@ -1,0 +1,8 @@
+{
+ "route": "GET /rest/languages",
+ "request": "GET /rest/languages",
+ "auth": "none",
+ "status": 200,
+ "body_excerpt": "[{\"key\":\"az_AZ\",\"lang\":\"Az\u0259rbaycanca\",\"icons\":[\"az\"],\"shortKey\":\"AZ\",\"percentage\":35,\"gauge\":\"quarter\"},{\"key\":\"id_ID\",\"lang\":\"Bahasa Indonesia\",\"icons\":[\"id\"],\"shortKey\":\"ID\",\"percentage\":13,\"gauge\":\"empty\"},{\"key\":\"ca_ES\",\"lang\":\"Catalan\",\"icons\":[\"es-ct\"],\"shortKey\":\"CA\",\"percentage\":7,\"gauge\":\"empty\"},{\"key\":\"cs_CZ\",\"lang\":\"\u010cesky\",\"icons\":[\"cz\"],\"shortKey\":\"CS\",\"percentage\":40,\"gauge\":\"quarter\"},{\"key\":\"da_DK\",\"lang\":\"Dansk\",\"icons\":[\"dk\"],\"shortKey\":\"DA\",\"percentage\":53,\"gauge\":\"half\"},{\"key\":\"de_DE\",\"lang\":\"Deutsch\",\"icons\":[\"de\"],\"shortKey\":\"DE\",\"percentage\":71,\"gauge\":\"three-quarters\"}",
+ "ts": "2026-12-10T12:26:55+0700"
+}

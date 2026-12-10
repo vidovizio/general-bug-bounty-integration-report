@@ -1,0 +1,8 @@
+{
+ "route": "GET /rest/continue-code",
+ "request": "GET /rest/continue-code",
+ "auth": "none",
+ "status": 200,
+ "body_excerpt": "{\"continueCode\":\"oxPg3VVQop3eJxlYW58yjB9nrL6w03jLGaZNDPEK47bzmqMR1OgXkv2E8lNX\"}",
+ "ts": "2026-12-10T12:26:54+0700"
+}

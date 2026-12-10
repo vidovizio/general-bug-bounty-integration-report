@@ -1,0 +1,8 @@
+{
+ "route": "GET /rest/wallet/balance",
+ "request": "GET /rest/wallet/balance",
+ "auth": "Bearer [REDACTED]",
+ "status": 200,
+ "body_excerpt": "{\"status\":\"success\",\"data\":0}",
+ "ts": "2026-12-10T12:26:55+0700"
+}

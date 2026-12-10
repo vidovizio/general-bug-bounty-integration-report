@@ -1,0 +1,8 @@
+{
+ "route": "GET /api/SecurityQuestions",
+ "request": "GET /api/SecurityQuestions",
+ "auth": "none",
+ "status": 200,
+ "body_excerpt": "{\"status\":\"success\",\"data\":[{\"id\":1,\"question\":\"Your eldest siblings middle name?\",\"createdAt\":\"2026-12-10T05:16:07.170Z\",\"updatedAt\":\"2026-12-10T05:16:07.170Z\"},{\"id\":2,\"question\":\"Mother's maiden name?\",\"createdAt\":\"2026-12-10T05:16:07.171Z\",\"updatedAt\":\"2026-12-10T05:16:07.171Z\"},{\"id\":3,\"question\":\"Mother's birth date? (MM/DD/YY)\",\"createdAt\":\"2026-12-10T05:16:07.171Z\",\"updatedAt\":\"2026-12-10T05:16:07.171Z\"},{\"id\":4,\"question\":\"Father's birth date? (MM/DD/YY)\",\"createdAt\":\"2026-12-10T05:16:07.171Z\",\"updatedAt\":\"2026-12-10T05:16:07.171Z\"},{\"id\":5,\"question\":\"Maternal grandmother's first nam",
+ "ts": "2026-12-10T12:26:56+0700"
+}

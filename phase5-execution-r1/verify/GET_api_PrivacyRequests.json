@@ -1,0 +1,8 @@
+{
+ "route": "GET /api/PrivacyRequests",
+ "request": "GET /api/PrivacyRequests",
+ "auth": "Bearer [REDACTED]",
+ "status": 401,
+ "body_excerpt": "<html>\n  <head>\n    <meta charset='utf-8'> \n    <title>UnauthorizedError: error:1E08010C:DECODER routines::unsupported</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px \"Helvetica Neue\", \"Lucida Grande\", \"Arial\";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2 {\n  font-size: 22px;\n  color: #343434;\n}\nh1 em, h2 em {\n  padding: 0 5px;\n  fon",
+ "ts": "2026-12-10T12:26:56+0700"
+}

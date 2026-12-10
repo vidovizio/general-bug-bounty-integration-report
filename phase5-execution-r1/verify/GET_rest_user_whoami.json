@@ -1,0 +1,8 @@
+{
+ "route": "GET /rest/user/whoami",
+ "request": "GET /rest/user/whoami",
+ "auth": "Cookie [REDACTED]",
+ "status": 200,
+ "body_excerpt": "{\"user\":{\"id\":26,\"email\":\"phase5r1***@test.local\",\"lastLoginIp\":\"0.0.0.0\",\"profileImage\":\"/assets/public/images/uploads/default.svg\"}}",
+ "ts": "2026-12-10T12:26:54+0700"
+}

@@ -1,0 +1,8 @@
+{
+ "route": "GET /we/may/also/instruct/you/to/refuse/all/reasonably/necessary/responsibility",
+ "request": "GET /we/may/also/instruct/you/to/refuse/all/reasonably/necessary/responsibility",
+ "auth": "none",
+ "status": 404,
+ "body_excerpt": "<html>\n  <head>\n    <meta charset='utf-8'> \n    <title>Error: ENOENT: no such file or directory, stat &#39;/home/hatch/workspace/security-lab/juice-shop_20.5.0/frontend/dist/frontend/assets/private/thank-you.jpg&#39;</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px \"Helvetica Neue\", \"Lucida Grande\", \"Arial\";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: ant",
+ "ts": "2026-12-10T12:26:55+0700"
+}

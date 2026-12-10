@@ -1,0 +1,8 @@
+{
+ "route": "GET /rest/deluxe-membership",
+ "request": "GET /rest/deluxe-membership",
+ "auth": "Bearer [REDACTED]",
+ "status": 200,
+ "body_excerpt": "{\"status\":\"success\",\"data\":{\"membershipCost\":49}}",
+ "ts": "2026-12-10T12:26:55+0700"
+}

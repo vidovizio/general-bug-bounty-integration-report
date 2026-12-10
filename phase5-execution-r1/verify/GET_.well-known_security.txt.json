@@ -1,0 +1,8 @@
+{
+ "route": "GET /.well-known/security.txt",
+ "request": "GET /.well-known/security.txt",
+ "auth": "none",
+ "status": 200,
+ "body_excerpt": "Contact: mailto:donotreply@owasp-juice.shop\nEncryption: https://keybase.io/bkimminich/pgp_keys.asc?fingerprint=19c01cb7157e4645e9e2c863062a85a8cbfbdcda\nAcknowledgements: /#/score-board\nPreferred-languages: en, ar, az, bg, bn, ca, cs, da, de, ga, el, es, et, fa, fi, fr, ka, he, hi, hu, id, it, ja, ko, lv, my, nl, no, pl, pt, ro, ru, si, sv, ta, th, tr, uk, zh\nHiring: /#/jobs\nCsaf: http://localhost:3000/.well-known/csaf/provider-metadata.json\nExpires: Fri, 10 Dec 2027 05:16:00 GMT",
+ "ts": "2026-12-10T12:26:54+0700"
+}

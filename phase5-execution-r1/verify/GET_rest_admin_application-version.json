@@ -1,0 +1,8 @@
+{
+ "route": "GET /rest/admin/application-version",
+ "request": "GET /rest/admin/application-version",
+ "auth": "none",
+ "status": 200,
+ "body_excerpt": "{\"version\":\"20.5.0\"}",
+ "ts": "2026-12-10T12:26:54+0700"
+}
