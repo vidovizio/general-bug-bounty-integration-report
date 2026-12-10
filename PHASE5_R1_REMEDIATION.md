@@ -120,3 +120,13 @@ published tree (Phase 3/4/5 artifacts). Results:
   Anyone who downloaded the file while the repo was public may also
   retain a copy; that cannot be undone.
 - Repo visibility restored to PUBLIC after verification.
+
+## 8. Chronology clarification (auditor's note, 2026-12-10)
+§7 named `e41b433` as the HEAD "after the purge" — that was the HEAD at
+the moment the purge + re-add completed. The §7 addendum itself was then
+committed on top, producing `eae809d`, which is the current main HEAD.
+Chronology: `9b679ae` (rewritten R-1 results) → `ddd1081` (rewritten
+remediation) → `e41b433` (sanitized file re-added; HEAD immediately
+after purge) → `eae809d` (§7 addendum commit; current HEAD at the time
+of the post-purge verification). No content discrepancy — only the
+narration order needed this note.
