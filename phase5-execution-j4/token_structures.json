@@ -1,0 +1,47 @@
+{
+ "account_uid": 26,
+ "basket_id": 6,
+ "original_token": {
+  "header": {
+   "typ": "JWT",
+   "alg": "RS256"
+  },
+  "claims": {
+   "data": {
+    "id": 26,
+    "username": "",
+    "email": "phase5jX@test.local",
+    "password": "[REDACTED-OWN-ACCOUNT-PASSWORD-HASH]",
+    "role": "customer",
+    "deluxeToken": "",
+    "lastLoginIp": "0.0.0.0",
+    "profileImage": "/assets/public/images/uploads/default.svg",
+    "totpSecret": "",
+    "isActive": true,
+    "createdAt": "2026-12-10 08:59:20.166 +00:00",
+    "updatedAt": "2026-12-10 08:59:20.166 +00:00",
+    "deletedAt": null
+   },
+   "bid": 6,
+   "iat": 1796893160
+  },
+  "signature_segment_length": 171,
+  "signature_value": "[never published]"
+ },
+ "forged_hs256_pubkey": {
+  "header": {
+   "alg": "HS256",
+   "typ": "JWT"
+  },
+  "signature_segment_length": 43,
+  "secret": "application public key (encryptionkeys/jwt.pub), exact file bytes as loaded by the app"
+ },
+ "control_hs256_wrong_secret": {
+  "header": {
+   "alg": "HS256",
+   "typ": "JWT"
+  },
+  "signature_segment_length": 43,
+  "secret": "random 32 bytes (discrimination control)"
+ }
+}

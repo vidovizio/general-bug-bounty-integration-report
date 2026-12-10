@@ -1,0 +1,13 @@
+{
+ "method": "GET",
+ "path": "/rest/user/whoami",
+ "status": 200,
+ "body": {
+  "user": {
+   "id": 26,
+   "email": "phase5jX@test.local",
+   "lastLoginIp": "0.0.0.0",
+   "profileImage": "/assets/public/images/uploads/default.svg"
+  }
+ }
+}

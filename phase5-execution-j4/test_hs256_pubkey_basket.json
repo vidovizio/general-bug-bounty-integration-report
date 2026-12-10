@@ -1,0 +1,16 @@
+{
+ "method": "GET",
+ "path": "/rest/basket/6",
+ "status": 200,
+ "body": {
+  "status": "success",
+  "data": {
+   "id": 6,
+   "coupon": null,
+   "UserId": 26,
+   "createdAt": "2026-12-10T08:59:20.296Z",
+   "updatedAt": "2026-12-10T08:59:20.296Z",
+   "Products": []
+  }
+ }
+}
