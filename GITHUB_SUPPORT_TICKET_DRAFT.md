@@ -34,7 +34,7 @@ Please permanently delete the unreachable object(s) from that commit
 storage.
 
 Current main HEAD after the rewrite:
-eae809d2e209213ed3f9d13e373e4f67f60d93e4
+e2919a5652581760b31238f5e47bee5bdebbad95
 
 Thank you.
 
