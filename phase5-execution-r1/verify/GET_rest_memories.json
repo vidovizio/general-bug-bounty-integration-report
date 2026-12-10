@@ -1,0 +1,9 @@
+{
+ "route": "GET /rest/memories",
+ "request": "GET /rest/memories",
+ "auth": "none",
+ "status": 200,
+ "body_excerpt": "[SANITIZED \u2014 remediation 2026-12-10] Status 200. Response structure: {\"status\":\"success\",\"data\":[ {\"UserId\":<int>,\"id\":<int>,\"caption\":<string>,\"imagePath\":<string>,\"createdAt\":<ts>,\"updatedAt\":<ts>,\"User\":{<seeded user record>} }, ... ]}. The original excerpt embedded a SEEDED user record (email, password hash, deluxeToken) inside each memory's User object; all seeded-account values are removed. Route existence and response structure are proven by this summary plus the local unabridged evidence (never published).",
+ "ts": "2026-12-10T12:26:55+0700",
+ "sanitized": "2026-12-10 remediation: seeded user data removed; see PHASE5_R1_REMEDIATION.md"
+}
