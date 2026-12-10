@@ -1,0 +1,5 @@
+{
+ "exp_claim": null,
+ "iat_claim": 1796885980,
+ "verdict": "BLOCKED \u2014 the login token carries no exp claim, so an expired own token cannot exist or be obtained through the normal flow; not fabricated"
+}

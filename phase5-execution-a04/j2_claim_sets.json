@@ -1,0 +1,61 @@
+{
+ "claims_before": {
+  "data": {
+   "id": 31,
+   "username": "",
+   "email": "phase5a04X@test.local",
+   "password": "[REDACTED-OWN-ACCOUNT-PASSWORD-HASH]",
+   "role": "customer",
+   "deluxeToken": "",
+   "lastLoginIp": "0.0.0.0",
+   "profileImage": "/assets/public/images/uploads/default.svg",
+   "totpSecret": "",
+   "isActive": true,
+   "createdAt": "2026-12-10 06:59:39.434 +00:00",
+   "updatedAt": "2026-12-10 06:59:39.434 +00:00",
+   "deletedAt": null
+  },
+  "bid": 11,
+  "iat": 1796885980
+ },
+ "j2a_claims": {
+  "data": {
+   "id": 31,
+   "username": "",
+   "email": "phase5a04X@test.local",
+   "password": "[REDACTED-OWN-ACCOUNT-PASSWORD-HASH]",
+   "role": "customer",
+   "deluxeToken": "",
+   "lastLoginIp": "0.0.0.0",
+   "profileImage": "/assets/public/images/uploads/default.svg",
+   "totpSecret": "",
+   "isActive": true,
+   "createdAt": "2026-12-10 06:59:39.434 +00:00",
+   "updatedAt": "2026-12-10 06:59:39.434 +00:00",
+   "deletedAt": null
+  },
+  "bid": 11,
+  "iat": 1796885980,
+  "role": "admin"
+ },
+ "j2b_claims": {
+  "data": {
+   "id": 31,
+   "username": "",
+   "email": "phase5a04X@test.local",
+   "password": "[REDACTED-OWN-ACCOUNT-PASSWORD-HASH]",
+   "role": "customer",
+   "deluxeToken": "",
+   "lastLoginIp": "0.0.0.0",
+   "profileImage": "/assets/public/images/uploads/default.svg",
+   "totpSecret": "",
+   "isActive": true,
+   "createdAt": "2026-12-10 06:59:39.434 +00:00",
+   "updatedAt": "2026-12-10 06:59:39.434 +00:00",
+   "deletedAt": null
+  },
+  "bid": 11,
+  "iat": 1796885980,
+  "exp": 2112245979
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "method": "GET",
+ "path": "/rest/basket/11",
+ "status": 401,
+ "body": "<html>\n  <head>\n    <meta charset='utf-8'> \n    <title>UnauthorizedError: invalid signature</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px \"Helvetica Neue\", \"Lucida Grande\", \"Arial\";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n "
+}
