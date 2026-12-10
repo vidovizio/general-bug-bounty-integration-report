@@ -1,6 +1,6 @@
 # PHASE 5 — CONSOLIDATED STATUS & EVIDENCE REPORT
 **Status:** DRAFT — menunggu penutupan gerbang dan keputusan Approval C  
-**Tanggal:** 10 Desember 2026 — **Revisi 2** (menambahkan hasil LIVE Area-02 s/d Area-07 dan manifest publik baru; status DRAFT tidak berubah, Approval C tetap HELD)  
+**Tanggal:** 10 Desember 2026 — **Revisi 3** (menambahkan hasil audit independen atas addendum provenance commit 0a0b44a; status DRAFT tidak berubah, Approval C tetap HELD)  
 **Repository:** `vidovizio/general-bug-bounty-integration-report`  
 **Target pengujian:** OWASP Juice Shop v20.5.0, lab lokal milik peneliti
 
@@ -113,6 +113,8 @@ Kecocokan hash membuktikan kesesuaian file dengan manifest, bukan dengan sendiri
 
 **Manifest publik & provenance (Revisi 2):** folder bukti Area-04, 05, 06-LIVE, dan 07 kini masing-masing memiliki `PUBLIC_MANIFEST.sha256` yang dihitung atas salinan terbit (15, 26, 4, dan 13 file — seluruhnya terverifikasi OK saat dibuat) dan `AUTH_PROVENANCE.md` yang mencatat akun/metode autentikasi yang dipakai tanpa token atau rahasia apa pun. Audit independen ulang atas manifest ini adalah langkah auditor berikutnya dan belum dilakukan pada revisi ini.
 
+**Audit independen addendum provenance (commit 0a0b44a, dicatat pada Revisi 3):** auditor memeriksa langsung di GitHub dua dokumen provenance per-request (J-1 Area-04 dan A-1 leg 4 Area-03), addendum, dan manifest yang diperbarui. Hasil: manifest publik Area-03 **23/23 MATCH** dan Area-04 **16/16 MATCH** (total **39/39**, 0 mismatch; daftar file cocok dengan GitHub tree). **J-1 provenance: INTEGRITY PASS** — pasangan respons kontrol/alg=none terverifikasi identik byte demi byte; panjang signature token asli dinyatakan tidak terekam dan tidak direkonstruksi (keterbatasan diungkap, bukan disamarkan). **A-1 leg 4 provenance: PARTIAL pada atribusi caller** — file respons terbit tidak memuat identitas pemanggil, sehingga atribusi ke token B tidak dapat dibuktikan independen dari artefak terbit saja; atribusi tetap bertumpu pada setup terbit + driver lokal, dan klaim cross-read tidak dinaikkan melampaui batas ini. Audit ini tidak mengubah verdict apa pun. Cacat manifest lama Area-03 (manifest lokal yang tidak terverifikasi terhadap salinan terbit) dinyatakan teratasi oleh PUBLIC_MANIFEST baru.
+
 ## 5. Remediasi kebocoran bukti publik
 
 Satu file bukti R-1 pada riwayat lama repository pernah memuat informasi akun uji dan token lab. File tersebut disanitasi dan riwayat repository ditulis ulang.
@@ -163,7 +165,8 @@ Seluruh blok LIVE pada tabel di atas dijalankan berurutan (Area-03 → 04 → 02
 3. E-3 belum dinilai menggunakan instrumen blind yang dipegang pengguna.
 4. Mobile dynamic testing dan cloud-live testing belum terbukti.
 5. Rekomendasi sanitasi non-kredensial terhadap nilai `continueCode` dan path internal masih ditunda. Perubahan tersebut akan membutuhkan manifest baru dan verifikasi ulang atas file yang berubah.
-6. Audit independen ulang atas manifest publik Area-04/05/06-LIVE/07 (Revisi 2) belum dilakukan — itu langkah auditor, bukan klaim dokumen ini.
+6. Audit independen atas provenance + manifest Area-03 dan Area-04 SELESAI (39/39 MATCH; J-1 PASS dengan keterbatasan; A-1 leg 4 PARTIAL atribusi — lihat §4A). Audit independen atas manifest publik Area-05/06-LIVE/07 belum dilakukan.
+7. Urutan penutupan tersisa: (a) penyiapan dokumentasi J-4 (tanpa eksekusi — eksekusi menunggu Approval J-4); (b) E-3 menunggu kasus blind dari pengguna; (c) purge GitHub — setelah Support membalas, uji ulang akses SHA lama `cfeeb2f` dan catat buktinya; (d) setelah ketiganya jelas: final review independen dan pengajuan Approval C.
 
 ## 9. Keputusan dan gerbang
 
