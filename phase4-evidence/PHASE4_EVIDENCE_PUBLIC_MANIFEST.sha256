@@ -1,0 +1,42 @@
+# PHASE4 EVIDENCE — PUBLIC (SANITIZED) MANIFEST
+# Hashes are of the SANITIZED public copies listed, computed 2026-12-10T11:19:58+07:00.
+# They intentionally differ from the local original-evidence manifest for sanitized files.
+12b96d616e7dde6ce8e6eec37a23721926afe2f4e0f619bd62d4498727900eb0  ./C-1/C-1_notes.md
+4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945  ./C-1/set_cookie_attributes.json
+ff4126071b73cff55f9cba88118787aa33dff1c0805380c963c8fa2595b115fd  ./C-1/whoami_before.json
+d3a8dbf97525a271a6da4f7ab21a38af8b6481de28348a5a97ff186699bec105  ./C-2/csrf_post_response.html
+d3a8dbf97525a271a6da4f7ab21a38af8b6481de28348a5a97ff186699bec105  ./C-2/csrf_post_response2.html
+83ad081981c38b3a5070f59b767ea4c1ea4e551aee13ea253787cc6768a6c6cf  ./C-2/user_record_after_csrf.json
+178c36327ac3414a0a6f4cc2c46ccc84cfffccf6a93f94097de67c210a2ab1c4  ./C-2/user_record_baseline.json
+ff4126071b73cff55f9cba88118787aa33dff1c0805380c963c8fa2595b115fd  ./C-2/whoami_after_csrf.json
+01d408e37a8eb26522c30f863b81b145c3d9542cd6f970b99a275fbc8bdd43bb  ./C-4/revert_response.html
+01d408e37a8eb26522c30f863b81b145c3d9542cd6f970b99a275fbc8bdd43bb  ./C-4/revert_response2.html
+443c5e9dbe848c014178f383651dbb6fc97d07e5e7e788a91d8257c3296f79c1  ./C-4/user_record_after_revert.json
+ff4126071b73cff55f9cba88118787aa33dff1c0805380c963c8fa2595b115fd  ./C-4/whoami_after_revert.json
+8ae77ab413a07daf10e0533f610da2e7a7fb10914c1d831407c6260f6f5f4839  ./V-1/V-1_notes.md
+3bfdecbd1bca537c5e5ff6107fb2a5c5bffb17c6e649577d034c63b1bbda7ddc  ./V-2/captcha_sample.json
+ccf40d77f7c0c6fa7f389af1a2d81af1d4165bab0c0f7966ad82a0230de7514a  ./V-2/feedback_vulnerable_library.json
+33cb775730a8016ea842833c699dfffaae731c176e75e63d8120e02128e64036  ./V-3/feedback_frontend_typo.json
+28ec76899ad68a878fb9eb21e2a9e39ee296f126b9bccb24fc397015897f71e9  ./V-3/feedback_legacy_typo.json
+43389a431b2f09886208869e3548bfb64c55b7231211402539d5210c77add2d5  ./V-4/V-4_dependency_table.md
+0dece584b3a23e9ec6acb98e73206859560533a26c9fb6cbe00a30af4339fb42  ./X-1/xxe_canary.body
+0a04dc6da815c35a91b6ac21ec126c4cd3d1d09116064d3a4aa9015fe0079f1e  ./X-1/xxe_canary.headers
+4f01a61f2ca6505afda1aede2a008bb7925539e605163ea1f9f56f43db7b7690  ./X-1/xxe_canary.xml
+676f2ae33e18c80bf561cc221f994ce55bdd92975c0a645acbd0b4e723024821  ./X-3/control_benign.body
+0a04dc6da815c35a91b6ac21ec126c4cd3d1d09116064d3a4aa9015fe0079f1e  ./X-3/control_benign.headers
+129416415ae3b2cdf5a7a9ab9fb86631b40d28b9ea49c3416192c8da123fe7bb  ./X-3/control_benign.xml
+ee20beef2d9c79b2984f032bc137ee9062a20b05fca45b150501dc5be881cb79  ./X-3/control_internal_entity.body
+0a04dc6da815c35a91b6ac21ec126c4cd3d1d09116064d3a4aa9015fe0079f1e  ./X-3/control_internal_entity.headers
+ff137bdd17efbc66b85b5bd73bc1b0767a858cce8795afea93ff79bbda97d126  ./X-3/control_internal_entity.xml
+593f1bcc081990fc8074026c85964cf164ee539e80f2d0698c5debfc4f71b28c  ./X-3/control_malformed.body
+0a04dc6da815c35a91b6ac21ec126c4cd3d1d09116064d3a4aa9015fe0079f1e  ./X-3/control_malformed.headers
+3eec73376d5ca0d8b31bb4ff19f46352b16c7f283905d2191b34e3d02e3cf80f  ./X-3/control_malformed.xml
+2625c8f064c290fab5c180e24cca1379ad8217c697dc091c183ef14bd80a2e29  ./setup/accounts.txt
+f10dfaaf59f668f37711163f3d1077bd745d3f97cbf27b98165d3782a88e3035  ./setup/login_userA.json
+d895686a0709ad933044f9bf7fb03235283827f175e5e1e92720eab7620ea11e  ./setup/login_userB.json
+9e70dca8f5f46e1596baf7884b1183e053b092cd358d409082dfb5d9d4d151bd  ./setup/register_userA.json
+bf67f331a811db2ae833cdb6f1035a0fc7309f87c0483c8a029abf3f58511317  ./setup/register_userB.json
+19e5a6c78e91eed54802836886f1acd9a1bc2e0a1fb7c5d9b8fc11cb05e82c22  ./setup/restart_time.txt
+93fde7df7a9b61cf24719024165b3679cd9e0be82a1098dc6650ae615c94207c  ./setup/tracker_after.json
+c97541ed416cc0aacb3ce31ebb514569622825438e0c6577eea949c5b9a55969  ./setup/tracker_after_V.json
+c97541ed416cc0aacb3ce31ebb514569622825438e0c6577eea949c5b9a55969  ./setup/tracker_before.json
