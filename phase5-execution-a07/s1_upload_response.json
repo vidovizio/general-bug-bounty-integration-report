@@ -1,0 +1,6 @@
+{
+ "method": "POST",
+ "path": "/profile/image/url",
+ "status": 200,
+ "body": "<!DOCTYPE html><html lang=\"en\"><head><title>OWASP Juice Shop</title><meta charset=\"utf-8\"><meta name=\"description\" content=\"\"><meta name=\"keywords\" content=\"\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><link rel=\"icon\" type=\"image/x-icon\" href=\"./assets/public/favicon_js.ico\"><link rel=\"stylesheet\" href=\"/vendor/beercss/beer.min.css\"><link rel=\"stylesheet\" href=\"/vendor/material-icons/material-icons.css\"><link rel=\"stylesheet\" href=\"./assets/public/css/roboto.css\" type"
+}
