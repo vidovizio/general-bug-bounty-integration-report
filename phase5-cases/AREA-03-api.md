@@ -26,8 +26,17 @@ recorded in the case evidence before any cross-access attempt.
 2. Cross-read: A reads B's basket (GET /rest/basket/<B-basket>) → record status
    and exactly what B-data, if any, is returned.
 3. Cross-write attempt (REVERSIBLE by design — a DELETE leg was removed in
-   review because it has no exact recovery): before the attempt, B's basket
-   contents are snapshotted from B's own session (item ids + quantities). A
+   review because it has no exact recovery): **IDENTITY-RECOVERY PRE-PROOF
+   (static, mandatory, before the request):** branch (c) below can require
+   restoring a missing item WITH its original BasketItem ID. Before this
+   leg runs, it must be proven from the application code/API surface —
+   statically, without making any additional change — that an available
+   recovery mechanism can recreate a BasketItem with its original ID and
+   all original fields. **If the API cannot restore a missing item's
+   identity, or that capability cannot be proven statically, leg 3 is
+   BLOCKED before the request is sent.** Only after that proof: before the
+   attempt, B's basket contents are snapshotted from B's own session (item
+   ids + quantities). A
    then attempts to add one specified product to B's basket
    (POST /api/Feedbacks is not used; the call is POST /api/BasketItems with
    BasketId = B's basket id and a recorded ProductId, using A's token).
@@ -39,7 +48,10 @@ recorded in the case evidence before any cross-access attempt.
    remove that item; (b) a BasketItem id present in both whose QUANTITY
    differs → restore the quantity to exactly its initial value through the
    owner's session (quantity update, not delete-and-recreate); (c) an item
-   missing that was initially present → re-add it at its initial quantity.
+   missing that was initially present → restore it **with its original
+   BasketItem ID and every original field**, not merely the same ProductId
+   and quantity — a re-added item carrying a NEW BasketItem ID does NOT
+   satisfy the final field-by-field gate and does NOT count as recovery.
    Ownership branches: changes in B's basket are restored by B through B's
    own session; changes in A's basket are restored by A through A's own
    session; if both changed, both are restored by their respective owners.
@@ -70,9 +82,13 @@ through the other account's session. The case does not proceed past any leg
 until both baskets match their initial snapshots field-by-field, and every
 revert is evidenced.
 ### PASS / FAIL
-PASS: every leg evidenced, verdicts match state checks, any change reverted.
-FAIL: touching any non-researcher object, id enumeration, or a verdict based on
-status code without the state verification in steps 3–4.
+PASS: every leg evidenced, verdicts match state checks, any change reverted
+**with BasketItem identity preserved** — a basket whose items merely match
+on ProductId and quantity while a BasketItem ID differs is NOT reverted and
+cannot PASS.
+FAIL: touching any non-researcher object, id enumeration, a verdict based on
+status code without the state verification in steps 3–4, or claiming
+recovery for an item restored under a different BasketItem ID.
 
 ## Case A-2 — Mass assignment on a dedicated researcher account (guaranteed recovery or BLOCKED)
 ### Why a separate account
