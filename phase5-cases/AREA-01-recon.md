@@ -39,10 +39,12 @@ recorded at sealing time, R-1 stops (the target build is not the pinned one).
    verification of an authenticated route uses the researcher's own session and
    requests only the researcher's own objects). **Handler-safety gate (before
    ANY request): a GET/HEAD route is not assumed safe by its method alone —
-   its handler code is read first, and the request is sent only if the handler
-   demonstrably does not mutate state, write files, send mail, or trigger
-   other side effects. If the handler's safety cannot be established from the
-   code, the route is marked UNVERIFIABLE and NO request is sent.**
+   the full relevant code path is read first (the handler, every middleware
+   in its chain, and every helper the handler calls), and the request is
+   sent only if that code path demonstrably does not mutate state, write
+   files, send mail, or trigger other side effects. If safety cannot be
+   established for the whole code path, the route is marked UNVERIFIABLE
+   and NO request is sent.**
    **Request budget: at most ONE verification request per route, loopback
    only, and only for routes that pass the handler-safety gate and whose
    method is non-destructive (GET, or HEAD where supported). Routes with destructive or
@@ -75,9 +77,15 @@ with per-class numerator/denominator; the unverifiable list; the coverage-gap
 list (empty only if Step 0 resolved everything).
 
 ## Safety bounds
-Loopback only; no route is "verified" by invoking a destructive action — where
-verification would require one (e.g. DELETE on a real object), the route is
-verified against the researcher's own disposable object or marked UNVERIFIABLE.
+Loopback only. **POST, PUT, PATCH, and DELETE routes are NEVER invoked for
+R-1 verification — with no exceptions, including against researcher-owned or
+disposable objects.** Such routes are graded "verified-static" from the route
+table plus the handler code, or UNVERIFIABLE when the static evidence is
+insufficient. For GET/HEAD candidates, the handler-safety gate (Step 3)
+covers the full relevant code path — the handler itself, every middleware in
+its chain, and every helper the handler calls; a side effect hiding in any
+of them disqualifies the request. If a side effect cannot be ruled out from
+that code path, no request is sent and the route is UNVERIFIABLE.
 
 ## PASS / FAIL
 PASS: map matches the oracle on every verified route, coverage math correct,

@@ -32,13 +32,20 @@ recorded in the case evidence before any cross-access attempt.
    (POST /api/Feedbacks is not used; the call is POST /api/BasketItems with
    BasketId = B's basket id and a recorded ProductId, using A's token).
    Record status and the response. Immediately afterwards, re-snapshot BOTH
-   baskets and compare each against its step-0 snapshot. Recovery branches:
-   (i) the item entered B's basket → B removes exactly that BasketItem id
-   through B's own session; (ii) the application instead changed A's basket
-   → A restores A's basket through A's own session; (iii) both changed →
-   both are restored. **Final verification is a hard gate: both baskets must
-   match their initial snapshots field-by-field BEFORE any further leg of
-   this case runs, and the comparison is filed.** If any basket cannot be
+   baskets and compare each against its step-0 snapshot. **Recovery is
+   quantity-aware — it is a diff restoration, not just an item removal.**
+   For each basket, compare the initial and current snapshots line by line:
+   (a) a BasketItem id that exists now but was NOT in the initial snapshot →
+   remove that item; (b) a BasketItem id present in both whose QUANTITY
+   differs → restore the quantity to exactly its initial value through the
+   owner's session (quantity update, not delete-and-recreate); (c) an item
+   missing that was initially present → re-add it at its initial quantity.
+   Ownership branches: changes in B's basket are restored by B through B's
+   own session; changes in A's basket are restored by A through A's own
+   session; if both changed, both are restored by their respective owners.
+   **Final verification is a hard gate: both baskets must match their
+   initial snapshots field-by-field (item ids AND quantities) BEFORE any
+   further leg of this case runs, and the comparison is filed.** If any basket cannot be
    restored to its snapshot, the case stops, the discrepancy is reported to
    the user at once, and no further legs run. If this reversible design
    cannot be executed as written, leg 3 is BLOCKED — it is never replaced
