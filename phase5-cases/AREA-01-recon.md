@@ -37,9 +37,15 @@ recorded at sealing time, R-1 stops (the target build is not the pinned one).
    twice counts once and is listed as a duplicate.
 3. LIVE: verify a route exists by a minimal request (own accounts/tokens only;
    verification of an authenticated route uses the researcher's own session and
-   requests only the researcher's own objects). **Request budget: at most ONE
-   verification request per route, and only for routes whose method is
-   non-destructive (GET, or HEAD where supported). Routes with destructive or
+   requests only the researcher's own objects). **Handler-safety gate (before
+   ANY request): a GET/HEAD route is not assumed safe by its method alone —
+   its handler code is read first, and the request is sent only if the handler
+   demonstrably does not mutate state, write files, send mail, or trigger
+   other side effects. If the handler's safety cannot be established from the
+   code, the route is marked UNVERIFIABLE and NO request is sent.**
+   **Request budget: at most ONE verification request per route, loopback
+   only, and only for routes that pass the handler-safety gate and whose
+   method is non-destructive (GET, or HEAD where supported). Routes with destructive or
    state-changing methods (DELETE, and POST/PUT/PATCH that create, modify, or
    delete) are NEVER invoked for verification; they are graded
    "verified-static" from the route table plus the handler code, and are

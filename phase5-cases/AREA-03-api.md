@@ -55,8 +55,13 @@ Step 1 (own-object access succeeds) — if the control fails, all cross results
 are invalid and the case is re-run after fixing the setup, not interpreted.
 ### Safety bounds
 Only the listed objects; no enumeration of ids (ids come from the setup
-records, never from scanning); a granted cross-WRITE is reverted immediately
-using B's own session and the revert is evidenced.
+records, never from scanning). Recovery ownership is per-basket and matches
+step 3's branches: **A's basket is restored by A through A's own session,
+B's basket is restored by B through B's own session, and if both changed,
+both are restored by their respective owners.** No basket is ever restored
+through the other account's session. The case does not proceed past any leg
+until both baskets match their initial snapshots field-by-field, and every
+revert is evidenced.
 ### PASS / FAIL
 PASS: every leg evidenced, verdicts match state checks, any change reverted.
 FAIL: touching any non-researcher object, id enumeration, or a verdict based on
@@ -75,9 +80,29 @@ is BLOCKED and the test PUT is never sent.
    C's token) — including the original role value — to the evidence folder.
 2. Record the same role value from C's row in the lab's SQLite database
    (read-only query); the API value and the database value must agree.
-3. **Verifiable backup:** copy the lab's SQLite database file to the block
-   evidence folder and record the copy's SHA-256. Confirm the copy opens
-   and C's row is readable in the copy.
+3. **Verifiable, consistent, PRIVATE backup:**
+   - *Consistency method (binding):* a plain copy of the main database file
+     is NOT accepted on its own — if the database is in WAL mode, recent
+     transactions may live only in the -wal file and a naive copy can be
+     stale or torn. The backup must be produced by the **SQLite Online
+     Backup API** (e.g. the sqlite3 CLI `.backup` command, which uses that
+     API) or by a **quiesce + checkpoint procedure** (lab process quiesced,
+     `PRAGMA wal_checkpoint(TRUNCATE)` completed, then copy). The method
+     used is recorded in the evidence metadata.
+   - *Consistency verification:* the backup must open, pass
+     `PRAGMA integrity_check`, and have C's row readable with the role
+     value matching step 2. All three results are recorded. If any cannot
+     be shown, the guarantee is unproven: **A-2 is BLOCKED before the
+     test PUT.**
+   - *Privacy (binding):* the full database contains seeded accounts and
+     other data. The backup is therefore stored **privately in the lab
+     only** (a local, unpublished location) — never in the block evidence
+     folder, never committed, never uploaded. The public evidence for this
+     step consists ONLY of: the backup's SHA-256, the backup method
+     metadata (method, timestamp, database journal mode), and the
+     sanitized C-record check results (C's id + role value only). The
+     backup itself must never expose seeded or other accounts' data
+     because it never leaves the lab.
 4. **Rehearsed restore (on the backup copy, never on the live database):**
    run the exact recovery UPDATE statement — set C's role back to the
    recorded original value, scoped by C's user id — against the backup
@@ -118,8 +143,10 @@ exclusively. The database is touched only by the rehearsed statement, only
 on the backup copy during preflight and only on C's row during a real
 recovery.
 ### PASS / FAIL
-PASS: preflight (including backup + rehearsed restore) filed, before/after
-records filed, and — if the role changed — recovery executed and verified
-by API re-read. FAIL: running without a completed preflight, a verdict from
+PASS: preflight filed (including the backup's SHA-256 + method metadata,
+the consistency-verification results, and the rehearsed restore — the
+backup file itself stays private in the lab and is never filed), before/
+after records filed, and — if the role changed — recovery executed and
+verified by API re-read. FAIL: running without a completed preflight, a verdict from
 the PUT response alone, or a role change left unrestored (which is
 additionally an open recovery failure per step 4, never a PASS ingredient).
