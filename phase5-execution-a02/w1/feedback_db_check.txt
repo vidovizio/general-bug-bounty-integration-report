@@ -1,0 +1,7 @@
+Feedback storage check (read-only DB query, 2026-12-10):
+SELECT id, comment FROM Feedbacks WHERE comment LIKE 'PH5W1%':
+  id 11: "PH5W1"                <- payload attempt: server stripped "<svg onload=alert(1)>" at storage
+  id 12: "PH5W1BENIGNCONTROL"   <- benign control: stored verbatim
+Conclusion: the feedback channel sanitizes the marker on storage on this
+build; it does NOT carry the payload to a served record. The track-order
+echo channel does (see trackorder_echo.json).

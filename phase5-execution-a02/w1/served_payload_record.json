@@ -1,0 +1,16 @@
+{
+ "method": "GET",
+ "path": "/api/Feedbacks/11",
+ "status": 200,
+ "body": {
+  "status": "success",
+  "data": {
+   "UserId": null,
+   "id": 11,
+   "comment": "PH5W1",
+   "rating": 3,
+   "createdAt": "2026-12-10T07:02:17.509Z",
+   "updatedAt": "2026-12-10T07:02:17.509Z"
+  }
+ }
+}

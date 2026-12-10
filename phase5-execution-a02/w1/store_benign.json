@@ -1,0 +1,16 @@
+{
+ "method": "POST",
+ "path": "/api/Feedbacks",
+ "status": 201,
+ "body": {
+  "status": "success",
+  "data": {
+   "id": 12,
+   "comment": "PH5W1BENIGNCONTROL",
+   "rating": 3,
+   "updatedAt": "2026-12-10T07:02:17.828Z",
+   "createdAt": "2026-12-10T07:02:17.828Z",
+   "UserId": null
+  }
+ }
+}

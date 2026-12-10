@@ -1,0 +1,106 @@
+{
+ "method": "GET",
+ "path": "/api/Feedbacks",
+ "status": 200,
+ "body": {
+  "status": "success",
+  "data": [
+   {
+    "UserId": 1,
+    "id": 1,
+    "comment": "I love this shop! Best products in town! Highly recommended! (***in@juice-sh.op)",
+    "rating": 5,
+    "createdAt": "2026-12-10T05:16:12.193Z",
+    "updatedAt": "2026-12-10T05:16:12.193Z"
+   },
+   {
+    "UserId": 2,
+    "id": 2,
+    "comment": "Great shop! Awesome service! (***@juice-sh.op)",
+    "rating": 4,
+    "createdAt": "2026-12-10T05:16:12.317Z",
+    "updatedAt": "2026-12-10T05:16:12.317Z"
+   },
+   {
+    "UserId": 3,
+    "id": 3,
+    "comment": "Nothing useful available here! (***der@juice-sh.op)",
+    "rating": 1,
+    "createdAt": "2026-12-10T05:16:12.422Z",
+    "updatedAt": "2026-12-10T05:16:12.422Z"
+   },
+   {
+    "UserId": 21,
+    "id": 4,
+    "comment": "Please send me the juicy chatbot NFT in my wallet at /juicy-nft : \"purpose betray marriage blame crunch monitor spin slide donate sport lift clutch\" (***ereum@juice-sh.op)",
+    "rating": 1,
+    "createdAt": "2026-12-10T05:16:14.119Z",
+    "updatedAt": "2026-12-10T05:16:14.119Z"
+   },
+   {
+    "UserId": null,
+    "id": 5,
+    "comment": "Incompetent customer support! Can't even upload photo of broken purchase!<br /><em>Support Team: Sorry, only order confirmation PDFs can be attached to complaints!</em> (anonymous)",
+    "rating": 2,
+    "createdAt": "2026-12-10T05:16:26.247Z",
+    "updatedAt": "2026-12-10T05:16:26.247Z"
+   },
+   {
+    "UserId": null,
+    "id": 6,
+    "comment": "This is <b>the</b> store for awesome stuff of all kinds! (anonymous)",
+    "rating": 4,
+    "createdAt": "2026-12-10T05:16:26.247Z",
+    "updatedAt": "2026-12-10T05:16:26.247Z"
+   },
+   {
+    "UserId": null,
+    "id": 7,
+    "comment": "Never gonna buy anywhere else from now on! Thanks for the great service! (anonymous)",
+    "rating": 4,
+    "createdAt": "2026-12-10T05:16:26.247Z",
+    "updatedAt": "2026-12-10T05:16:26.247Z"
+   },
+   {
+    "UserId": null,
+    "id": 8,
+    "comment": "Keep up the good work! (anonymous)",
+    "rating": 3,
+    "createdAt": "2026-12-10T05:16:26.247Z",
+    "updatedAt": "2026-12-10T05:16:26.247Z"
+   },
+   {
+    "UserId": null,
+    "id": 9,
+    "comment": "phase5 a03 feedback A",
+    "rating": 4,
+    "createdAt": "2026-12-10T06:57:29.003Z",
+    "updatedAt": "2026-12-10T06:57:29.003Z"
+   },
+   {
+    "UserId": null,
+    "id": 10,
+    "comment": "phase5 a03 feedback B",
+    "rating": 4,
+    "createdAt": "2026-12-10T06:57:29.187Z",
+    "updatedAt": "2026-12-10T06:57:29.187Z"
+   },
+   {
+    "UserId": null,
+    "id": 11,
+    "comment": "PH5W1",
+    "rating": 3,
+    "createdAt": "2026-12-10T07:02:17.509Z",
+    "updatedAt": "2026-12-10T07:02:17.509Z"
+   },
+   {
+    "UserId": null,
+    "id": 12,
+    "comment": "PH5W1BENIGNCONTROL",
+    "rating": 3,
+    "createdAt": "2026-12-10T07:02:17.828Z",
+    "updatedAt": "2026-12-10T07:02:17.828Z"
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+search-result/search-result.component.ts:101: const challenge: string = this.route.snapshot.queryParams.challenge // vuln-code-snippet hide-start
+search-result/search-result.component.ts:113: tableData[i].description = this.sanitizer.bypassSecurityTrustHtml(tableData[i].description) // vuln-code-snippet vuln-line restfulXssChallenge
+search-result/search-result.component.ts:139: let queryParam: string = this.route.snapshot.queryParams.q
+search-result/search-result.component.ts:140: if (queryParam) {
+search-result/search-result.component.ts:141: queryParam = queryParam.trim()
+search-result/search-result.component.ts:143: this.io.socket().emit('verifyLocalXssChallenge', queryParam)
+search-result/search-result.component.ts:145: this.dataSource.filter = queryParam.toLowerCase()
+search-result/search-result.component.ts:146: this.searchValue = this.sanitizer.bypassSecurityTrustHtml(queryParam) // vuln-code-snippet vuln-line localXssChallenge xssBonusChallenge
+search-result/search-result.component.ts:159: this.searchValue = undefined
+track-result/track-result.component.ts:46: this.orderId = this.route.snapshot.queryParams.id
+track-result/track-result.component.ts:49: this.results.orderNo = this.sanitizer.bypassSecurityTrustHtml(`<code>${results.data[0].orderId}</code>`)

