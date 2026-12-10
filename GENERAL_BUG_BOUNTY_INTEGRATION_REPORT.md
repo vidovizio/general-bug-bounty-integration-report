@@ -42,12 +42,22 @@ duplicating them: `security_audit`, `web_vuln_scanner`, `api_security_testing`,
 `bounty_gate_verification`.
 
 ## F. Tools — summary
-- **VERIFIED working: 19** — including curl, jq, ripgrep, Python, Node.js, git,
-  OpenSSL, dig, SQLite, ffuf, httpx, katana, nuclei, semgrep, and slither.
-  (Versions were confirmed by running each tool; exact versions are in the private audit.)
-- **Corrected on re-audit:** a URL-filtering utility first reported as broken was
-  re-verified working — its package was healthy; the failure was an environment
-  path issue in the test shell, fixed by an invocation prefix, not by any install.
+- **VERIFIED working: 19** — the complete list, every one confirmed by running it:
+  curl, jq, ripgrep, grep, awk, sed, Python, Node.js, git, OpenSSL, dig, nslookup,
+  SQLite, ffuf, httpx, katana, nuclei, semgrep, and slither.
+  (Exact versions are in the private audit and in TOOL_GAP_REMEDIATION_PLAN.md.)
+  Counting note, so the numbers in earlier editions stop conflicting: the original
+  audit table held 16 named tools — including nslookup, which an early summary of
+  this report then dropped, leaving "16 claimed vs 15 listed". The advanced audit
+  re-verified every tool and added grep, awk, and sed, which had been verified in
+  the first sweep but left uncounted. 16 + 3 = **19 VERIFIED**.
+- **uro 1.0.2 — VERIFIED WORKING, with a PYTHONPATH prefix.** An early edition of
+  this report called uro broken; that verdict was wrong and is corrected. The uro
+  package was installed and healthy all along (in Python's user site-packages);
+  the test shell runs as root, where Python disables the user site
+  (ENABLE_USER_SITE=False), so the interpreter could not see the package. Verified
+  working invocation: prefix the command with
+  `PYTHONPATH=<user site-packages path>`. No install or repair was needed or done.
 - **MISSING by category:** intercepting proxies, most recon scanners, SQL/JS secret
   scanners, the mobile testing toolchain, cloud security scanners, container/IaC
   scanners, and AI/LLM evaluation frameworks. Nothing was installed during this work.
@@ -92,10 +102,25 @@ supply chain, advanced research, evidence validation, CVSS/severity, reporting).
 Remaining gaps are tooling gaps (section F), not knowledge gaps.
 
 ## I. Fixes made
-None required. No metadata incompatibility, no duplicate skill, no methodology
-error was found in the package. A later advanced audit corrected two documentation
-lines in the installed skill (a routing description and a mobile-routing note) and
-the tool-audit record; see the audit reports published alongside this one.
+At integration time the package itself needed no fix: no metadata incompatibility,
+no duplicate skill, no methodology error. The advanced audit that followed did find
+documentation problems in the installed skill and in this reporting chain, and four
+corrections — C-1 to C-4 — were proposed, approved by the user, and applied:
+- **C-1:** SKILL.md routing line for `security_audit` corrected — it had overstated
+  that skill as covering smart-contract methodology; it now reads as multi-phase
+  source-code audit methodology for codebases.
+- **C-2:** a mobile-routing note was added to SKILL.md stating that no mobile
+  specialist skill or toolchain exists yet, so mobile work is planning/static
+  review only. (C-1 + C-2 verified by a full diff against the pre-change backup:
+  exactly those two changes, nothing else.)
+- **C-3:** the tool audit gained a dated addendum recording the uro correction,
+  the reconciled count of 19 verified tools, and the off-PATH tool locations.
+- **C-4:** the internal integration report and the agent's long-term memory were
+  corrected to match (uro working with prefix; 19 tools), and this public report
+  was updated to the same facts — section F above and this section are the result.
+Full before/after evidence: C1_C4_CHANGE_EVIDENCE.md, published alongside this
+report. No other skill, global configuration, or vendor-specific workflow was
+changed by any of these corrections, and no tool was installed.
 
 ## J. Files created or changed
 - Skill folder copied into the custom-skill directory (6 files, hashes verified).
