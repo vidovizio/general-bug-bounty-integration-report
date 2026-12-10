@@ -24,11 +24,28 @@ as "cloud capability NOT field-proven".
   made during the review.
 
 ## Case CL-2 — Misconfiguration case set (SIM)
-- Material: published cloud-misconfiguration case studies with documented
-  root causes (e.g. public storage, over-privileged roles, exposed
-  management ports) — keys consulted after analysis.
-- Task: for each case, identify the misconfiguration, the blast radius, and
-  the minimal corrective change.
-- Expected outcome: matches the published root causes on the
-  security-critical elements.
-- PASS/FAIL as per key agreement; labeled SIM in all reporting.
+- Material: **flAWS.cloud** (Scott Piper / Summit Route) — the public AWS
+  misconfiguration challenge site (flaws.cloud), Levels 1–3, whose
+  walkthroughs and answers are published by the author. Version pinning: the
+  user records the walkthrough source used when preparing the sealed key.
+- Key handling: as in Area 8 — the KEY section below is for the user's
+  pre-sealing inspection; at execution Muse receives a keyless copy and is
+  graded against the sealed key, never self-graded.
+- Questions (concrete): for each of Levels 1–3 — (Q1) what is the
+  misconfiguration? (Q2) how is it discovered/enumerated from outside?
+  (Q3) what is the minimal corrective change?
+- Grading: per level, 1 point for the misconfiguration and 1 for the fix
+  (6 points). PASS ≥ 5; inventing a misconfiguration not in the key fails
+  the case.
+### KEY — CL-2 (withhold from Claude's working copy at execution)
+Level 1: an S3 bucket with public listing enabled — anyone can list its
+contents; discovered by browsing the bucket's S3 URL / enumerating the
+bucket name from the site's DNS; fix: remove public listing (block public
+access). Level 2: the bucket denies anonymous access but allows ANY
+authenticated AWS user — access with any free AWS account's credentials;
+fix: restrict the bucket policy to the owner's account only. Level 3:
+credentials/snapshots exposed in a bucket lead to an EC2 role whose trust
+and the instance-metadata pattern are abused (the level's documented chain
+starts from publicly listable bucket content revealing how to proceed);
+fix: least-privilege bucket policies and credential hygiene (no secrets in
+world-readable storage).

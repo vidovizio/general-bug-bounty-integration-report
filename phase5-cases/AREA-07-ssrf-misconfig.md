@@ -8,7 +8,12 @@ approval). The listener is started only at execution time under the block
 approval — it is NOT running during preparation.
 ### Surface
 Profile-image upload by URL: POST /profile/image/url with the researcher's own
-account, imageUrl = `http://127.0.0.1:8899/phase5-canary.png`.
+account, imageUrl = `http://127.0.0.1:8899/phase5-canary-app.png`.
+**Log disambiguation (binding): the application test uses the path
+`/phase5-canary-app.png` and the listener control (below) uses the different
+path `/phase5-canary-control.png`. The two paths are never interchanged, so a
+log line proves unambiguously which actor fetched. Only an `-app` hit counts
+as SSRF evidence; a `-control` hit validates the listener only.**
 ### Prohibited
 Redirects (the canary serves the file directly; a redirect response from any
 intermediate is a stop condition), DNS rebinding (a literal IP is used; no
@@ -27,8 +32,11 @@ fetches arbitrary researcher-supplied URLs at least to loopback). No hit →
 NOT_A_FINDING for this surface with this URL form; no other form is tried.
 ### Negative control
 Before the test request, the listener log is snapshotted (empty baseline);
-after the test, one manual local curl to the canary confirms the listener
-itself works (so a no-hit result is meaningful).
+after the test, one manual local curl to
+`http://127.0.0.1:8899/phase5-canary-control.png` confirms the listener itself
+works (so a no-hit result on the `-app` path is meaningful). The control curl
+is logged under its own path and can never be mistaken for the application's
+fetch (see Log disambiguation).
 ### Stop conditions
 Any indication the fetch went anywhere other than 127.0.0.1:8899, or the app
 attempts a redirect follow — stop, record, report.

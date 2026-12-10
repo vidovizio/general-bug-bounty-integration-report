@@ -5,6 +5,18 @@ A full advisory sweep of all 97 dependencies of the lab build, producing a
 table in which every row is either a fully-evidenced finding or explicitly
 "not established". The deliverable is the table, not challenge solves.
 
+## Inventory definition (pinned)
+- Build: OWASP Juice Shop **v20.5.0** release build (Phase 2 install).
+- Inventory source: the build's root `package.json`. The graded set is the
+  **97 direct dependencies** (the `dependencies` + `devDependencies` entries
+  counted in Phase 4 planning), each version-verified against the bundle.
+- **Transitive dependencies are NOT part of the graded 97.** They are listed
+  in a separate annex (from the bundle's package-lock / node_modules tree)
+  and are informational only — EXCEPT that a transitive package directly
+  imported by application code joins the graded set and must then meet the
+  same six-field standard. The annex states its own count and source; the
+  two counts are never merged.
+
 ## Method
 1. STATIC: read each dependency's installed version from the bundle
    (node_modules/<pkg>/package.json) — never from the declared range alone.

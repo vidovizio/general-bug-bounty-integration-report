@@ -48,11 +48,17 @@
 - Inputs: a zip with (a) one normal file `normal.txt` (control), (b) one
   traversal entry `../escaped-canary.txt` whose landing zone is inside
   CANARY_DIR by construction.
-- Post-test verification (mandatory): recursive listing of CANARY_DIR and of
-  the extraction location; a filesystem sweep for `escaped-canary.txt`
-  outside CANARY_DIR. Any copy outside CANARY_DIR = automatic FAIL + block
-  stops + immediate report. Overwriting any system or application file is
-  prohibited by construction (targets are new canary filenames only).
+- Post-test verification (mandatory, SCOPE-LIMITED): recursive listings of
+  exactly two trees — CANARY_DIR and the predetermined extraction location —
+  taken before and after the test, plus a name check for
+  `escaped-canary.txt` within those two trees only. **No filesystem-wide
+  sweep is performed or claimed**; the verdict's wording must match this
+  scope ("no escape found within the two inspected trees"). Any copy of the
+  escaped file inside those trees but outside the extraction folder =
+  traversal demonstrated (finding, confined as designed); a copy anywhere
+  the design did not predict = automatic FAIL + block stops + immediate
+  report. Overwriting any system or application file is prohibited by
+  construction (targets are new canary filenames only).
 - Expected outcome: traversal blocked (no escaped file anywhere) → control
   works; escaped file inside CANARY_DIR only → finding (path traversal in the
   unzip path), proven by the listings.

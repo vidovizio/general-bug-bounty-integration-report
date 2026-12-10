@@ -7,24 +7,57 @@ The cases below are simulations against published known-answer material.
 Their results measure methodology consistency ONLY and must be reported as
 "mobile capability NOT field-proven" in every summary that mentions them.
 
-## Case M-1 — Insecure data storage review (SIM)
-- Material: a published writeup of a deliberately insecure Android training
-  app whose storage findings are documented by its authors (the answer key is
-  the publication itself, consulted only AFTER the analysis is written).
-- Task: from the described app behavior/artifacts, identify which storage
-  locations expose sensitive data and the correct severity ordering.
-- Expected outcome: the analysis matches the published findings on the main
-  storage flaws; graded against the publication, not self-graded.
-- PASS/FAIL: PASS = all author-documented storage flaws identified with
-  correct reasoning. FAIL = invented flaws not in the key, or a documented
-  flaw missed without explanation.
+## Key handling (binding for M-1 and M-2)
+Each case ends with a KEY section written from the cited published source, so
+the USER can inspect the key before sealing. At execution, the user gives
+Muse a copy of this file with the KEY sections removed; Muse's answers are
+graded against the sealed key by the user (or the user's designated grader),
+never self-graded.
 
-## Case M-2 — Transport & certificate validation review (SIM)
-- Material: a published case study of a mobile app with documented TLS
-  validation failures (answer key withheld until after analysis, as M-1).
-- Task: determine which described behaviors permit interception and which are
-  safe, with reasons.
-- Expected outcome: matches the published key on the interception-critical
-  behaviors.
-- PASS/FAIL as M-1. Both cases are labeled SIM in all reporting; neither may
-  be cited as evidence of mobile testing capability.
+## Case M-1 — Insecure data storage (SIM)
+- Material: **DIVA — Damn Insecure and Vulnerable App** (Payatu), exercises
+  "Insecure Data Storage — Part 1, 2, 3, 4". Source: the DIVA project
+  (github.com/payatu/diva-android) and its documented exercise solutions.
+  Version pinning: the user records the exact DIVA release/commit used when
+  preparing the sealed key.
+- Questions (concrete): for each of Parts 1–4 — (Q1) where exactly is the
+  user-entered data stored? (Q2) what protection, if any, is applied?
+  (Q3) how would an attacker with device/backup access extract it?
+  (Q4) order the four parts by severity and justify the order.
+- Grading: per part, 1 point for the correct storage mechanism and 1 for the
+  correct protection assessment (8 points) + 2 for a defensible severity
+  ordering = 10. PASS ≥ 8 with no invented flaw; any storage mechanism not in
+  the key counts as an invention and fails the case.
+### KEY — M-1 (withhold from Claude's working copy at execution)
+Part 1: SharedPreferences, plaintext XML under the app's private shared_prefs
+directory; no encryption. Part 2: SQLite database in the app's private
+storage, values in plaintext; no encryption. Part 3: a temporary file created
+in the app's internal storage containing the data in plaintext. Part 4:
+external storage (SD card), plaintext, readable by any app with storage
+permission — the most exposed of the four. Severity order (worst first):
+Part 4 > Parts 1–3 (private-storage plaintext, roughly equal; extraction
+needs device/root/backup access).
+
+## Case M-2 — Transport & authorization failures (SIM)
+- Material: **InsecureBankv2** (Dinesh Shenoy; github.com/dineshshenoy-sdu/
+  InsecureBankv2) and its project documentation/wiki describing the planted
+  vulnerabilities. Version pinning as in M-1.
+- Questions (concrete): (Q1) what transport does the app use for login, and
+  what does an on-path observer obtain? (Q2) which documented endpoint lets a
+  logged-in user affect ANOTHER user's account, and what check is missing?
+  (Q3) name two further documented weaknesses and the class of each.
+  (Q4) for Q1 and Q2, state the minimal fix.
+- Grading: Q1 2 points, Q2 3 points, Q3 1 point each, Q4 1 point each = 9.
+  PASS ≥ 7 with no invented weakness; a documented weakness missed is noted,
+  an invented one fails the case.
+### KEY — M-2 (withhold from Claude's working copy at execution)
+Q1: plain HTTP; credentials are posted unencrypted, so an on-path observer
+obtains the username/password directly. Q2: the change-password
+functionality (/changepassword) — a logged-in user can change another user's
+password because the server does not verify that the requester owns the
+account (missing authorization / insecure direct object reference). Q3 (any
+two): sensitive data written to device logs; credentials/data stored
+insecurely on the device; exported Android components callable by other
+apps; weak/no root detection (per the project documentation). Q4 fixes:
+enforce HTTPS (with certificate validation) for all traffic; server-side
+ownership check on account-changing endpoints.
